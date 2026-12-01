@@ -771,6 +771,17 @@ html:has(.textbook-dialog[open]) {
   }
 }
 
+@media (max-width: 380px) {
+  .section-nav:is(.materials-nav, .plan-nav) {
+    gap: 8px;
+    padding-inline: 8px;
+  }
+
+  :is(.materials-nav, .plan-nav) .nav-name {
+    font-size: 1rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
