@@ -347,7 +347,7 @@ a:focus-visible {
 
 .profile-links > div {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
+  grid-template-columns: minmax(5em, max-content) minmax(0, 1fr);
   gap: 7px;
   padding: 2px 0;
 }
