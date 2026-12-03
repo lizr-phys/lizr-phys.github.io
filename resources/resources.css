@@ -28,11 +28,16 @@
   margin-bottom: 16px;
 }
 
-.materials-entry h4 {
+.materials-entry h2 {
   margin: 0 0 4px;
+  padding: 0;
   font-size: var(--subheading-size);
   font-weight: 700;
   line-height: 1.35;
+}
+
+.materials-entry h2::after {
+  content: none;
 }
 
 .materials-entry {
