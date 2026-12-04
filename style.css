@@ -510,14 +510,6 @@ ul {
   margin-top: 4px !important;
 }
 
-.contribution-entry + .contribution-entry {
-  margin-top: 22px;
-}
-
-.contribution-project {
-  margin: -4px 0 22px;
-}
-
 .research-block + .research-block,
 .more-block + .more-block {
   margin-top: 22px;

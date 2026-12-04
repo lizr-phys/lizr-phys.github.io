@@ -7,7 +7,7 @@
   <title>Zhuoran Li</title>
   <link rel="icon" href="data:,">
   <script src="theme.js?v=20261119-theme-session"></script>
-  <link rel="stylesheet" href="style.css?v=20261203-profile-links">
+  <link rel="stylesheet" href="style.css?v=20261204-open-source">
   <script src="home-nav.js?v=20261121-nav-click" defer></script>
 </head>
 <body id="top">
@@ -22,7 +22,7 @@
         <a href="#education"><span class="nav-label">Education<span class="nav-link-line" aria-hidden="true"></span></span></a>
         <a href="#internship"><span class="nav-label">Internship<span class="nav-link-line" aria-hidden="true"></span></span></a>
         <a href="#research"><span class="nav-label">Research<span class="nav-link-line" aria-hidden="true"></span></span></a>
-        <a href="#contributions"><span class="nav-label">Physlib<span class="nav-link-line" aria-hidden="true"></span></span></a>
+        <a href="#contributions"><span class="nav-label">Open Source<span class="nav-link-line" aria-hidden="true"></span></span></a>
         <a href="#more"><span class="nav-label">More<span class="nav-link-line" aria-hidden="true"></span></span></a>
       </div>
       <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden></button>
@@ -208,45 +208,20 @@
       </section>
 
       <section id="contributions" aria-labelledby="contributions-heading">
-        <h2 id="contributions-heading">Contributions to Physlib</h2>
-        <p class="contribution-project">
-          <a href="https://physlib.io/" target="_blank" rel="noopener noreferrer">Physlib</a> is an open-source community project for formalizing results from physics in Lean 4. If you are interested in this work or related topics, please feel free to <a href="https://leanprover.zulipchat.com/#user/1204485" target="_blank" rel="noopener noreferrer">contact me</a> on the Lean Zulip.
-        </p>
-        <article class="contribution-entry entry-content">
-          <h3>
-            <a href="https://github.com/leanprover-community/physlib/pull/1627" target="_blank" rel="noopener noreferrer">
-              #1627 &mdash; Gamma endomorphisms of Dirac fermions
-            </a>
-          </h3>
-          <p class="contribution-status">Merged PR</p>
-          <p>Formalized the Clifford action on Dirac fermions as a real-linear map to complex-linear endomorphisms, together with the associated gamma-matrix identities, chirality operator, and chiral projectors.</p>
-        </article>
-        <article class="contribution-entry entry-content">
-          <h3>
-            <a href="https://github.com/leanprover-community/physlib/pull/1673" target="_blank" rel="noopener noreferrer">
-              #1673 &mdash; Lift angular momentum to Hilbert space
-            </a>
-          </h3>
-          <p class="contribution-status">Merged PR</p>
-          <p>Lifted quantum angular momentum components from Schwartz maps to densely defined symmetric operators on Hilbert space. Future work will extend this toward L<sup>2</sup>, self-adjointness, spectral results, ladder operators, and spherical harmonics.</p>
-        </article>
-        <article class="contribution-entry entry-content">
-          <h3>
-            <a href="https://github.com/leanprover-community/physlib/pull/1679" target="_blank" rel="noopener noreferrer">
-              #1679 &mdash; Add angular momentum squared and ladder operators
-            </a>
-          </h3>
-          <p class="contribution-status">Merged PR</p>
-          <p>Extended the quantum angular momentum API with the Hilbert-space L<sup>2</sup> operator, three-dimensional angular momentum components and commutation relations, and raising and lowering operators on the common Schwartz domain.</p>
-        </article>
-        <article class="contribution-entry entry-content">
-          <h3>
-            <a href="https://github.com/leanprover-community/physlib/pull/2036" target="_blank" rel="noopener noreferrer">
-              #2036 &mdash; Semiclassical Weyl quantization and free Egorov
-            </a>
-          </h3>
-          <p class="contribution-status">Open PR</p>
-          <p>Formalized Weyl quantization for quadratic and Schwartz phase-space symbols, constructing bounded operators on L<sup>2</sup> for Schwartz symbols and proving exact Egorov transport under free evolution.</p>
+        <h2 id="contributions-heading">Open Source Contributions</h2>
+        <article class="entry-content" aria-labelledby="physlib-heading">
+          <h3 id="physlib-heading"><a href="https://physlib.io/" target="_blank" rel="noopener noreferrer">Physlib</a></h3>
+          <p>
+            Physlib is a community project that formalizes physics in Lean 4. My merged contributions cover the Clifford action and gamma-matrix identities for Dirac fermions
+            (<a href="https://github.com/leanprover-community/physlib/pull/1627" target="_blank" rel="noopener noreferrer">PR #1627</a>)
+            and quantum angular momentum on Hilbert space, from the component operators
+            (<a href="https://github.com/leanprover-community/physlib/pull/1673" target="_blank" rel="noopener noreferrer">PR #1673</a>)
+            to the squared operator and ladder operators on the common Schwartz domain
+            (<a href="https://github.com/leanprover-community/physlib/pull/1679" target="_blank" rel="noopener noreferrer">PR #1679</a>).
+            My open <a href="https://github.com/leanprover-community/physlib/pull/2036" target="_blank" rel="noopener noreferrer">PR #2036</a>
+            formalizes semiclassical Weyl quantization for quadratic and Schwartz symbols and proves exact Egorov transport under free evolution.
+            I&rsquo;m happy to discuss this work on the <a href="https://leanprover.zulipchat.com/#user/1204485" target="_blank" rel="noopener noreferrer">Lean Zulip</a>.
+          </p>
         </article>
       </section>
 
