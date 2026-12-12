@@ -32,7 +32,7 @@ lizr-phys.github.io/
 |   |-- quantum-mechanics-from-wavefunctions-to-symmetries/
 |   |   |-- index.html
 |   |   `-- article.md
-|   |-- thermodynamics-from-heat-to-equilibrium/
+|   |-- bose-einstein-and-fermi-dirac-distributions/
 |   |   |-- index.html
 |   |   `-- article.md
 |   `-- about-this-blog/
@@ -72,10 +72,10 @@ Browser tab titles match their page paths or a title keyword:
 | Before the Proof | `/blog/before-the-proof/` |
 | About This Blog | `/blog/about-this-blog/` |
 | Quantum Mechanics: From Wavefunctions to Symmetries | `/blog/quantum-mechanics-from-wavefunctions-to-symmetries/` |
-| Thermodynamics: From Heat to Equilibrium | `/blog/thermodynamics-from-heat-to-equilibrium/` |
+| The Bose–Einstein and Fermi–Dirac Distributions | `/blog/bose-einstein-and-fermi-dirac-distributions/` |
 | Resources | `/resources/` |
 
-The quantum mechanics and thermodynamics articles keep their editable Markdown in `article.md`. Their equations are pre-rendered as HTML and accessible MathML with [KaTeX 0.19.1](https://katex.org/docs/api.html). Both pages load `blog/math-article.css` and the bundled KaTeX styles and fonts from `assets/vendor/katex-0.19.1/`, which includes the upstream MIT license. Long display equations scroll within their own area on narrow screens. The published HTML is ready to serve as static files.
+The articles on quantum mechanics and quantum statistics keep their editable Markdown in `article.md`. Their equations are pre-rendered as HTML and accessible MathML with [KaTeX 0.19.1](https://katex.org/docs/api.html). Both pages load `blog/math-article.css` and the bundled KaTeX styles and fonts from `assets/vendor/katex-0.19.1/`, which includes the upstream MIT license. Long display equations scroll within their own area on narrow screens. The published HTML is ready to serve as static files.
 
 ## Recommended Learning Resources
 
