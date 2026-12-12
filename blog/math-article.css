@@ -2,9 +2,9 @@
   white-space: nowrap;
 }
 
-/* Defer offscreen math, but use exact block heights for fragment navigation. */
+/* Keep the abstract in normal layout. Fragment jumps need exact block heights. */
 @media screen {
-  .post-content:not(:has(:target)) > p:has(.katex) {
+  .post-content:not(:has(:target)) > h3 ~ p:has(.katex) {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 3.5lh;
     overflow-clip-margin: 4px;
@@ -96,7 +96,8 @@
   text-decoration-color: var(--rule);
 }
 
-@media screen and (min-width: 820px) {
+/* Leave space outside the text column for the equation numbers. */
+@media screen and (min-width: 880px) {
   .numbered-equation {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -127,7 +128,7 @@
 }
 
 @media screen and (max-width: 500px) {
-  .post-content:not(:has(:target)) > p:has(.katex) {
+  .post-content:not(:has(:target)) > h3 ~ p:has(.katex) {
     contain-intrinsic-block-size: auto 6lh;
   }
 

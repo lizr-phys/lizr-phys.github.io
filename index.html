@@ -6,11 +6,18 @@
   <meta name="description" content="Personal homepage of Zhuoran Li, undergraduate student in Physics at Qingdao University.">
   <title>Zhuoran Li</title>
   <link rel="icon" href="data:,">
-  <script src="theme.js?v=20261119-theme-session"></script>
+  <script>
+    {
+      let theme;
+      try { theme = sessionStorage.getItem("homepage-theme"); } catch {}
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    }
+  </script>
   <link rel="stylesheet" href="style.css?v=20261212-reading">
+  <script src="theme.js?v=20261119-theme-session" defer></script>
   <script src="home-nav.js?v=20261212-reading" defer></script>
   <link rel="prefetch" href="blog/" as="document">
-  <link rel="prefetch" href="blog/blog.css?v=20261120-title-transition" as="style">
+  <link rel="prefetch" href="blog/blog.css?v=20261212-wide" as="style">
 </head>
 <body id="top">
   <header class="topbar">
@@ -37,7 +44,9 @@
         <img
           class="profile-image"
           src="assets/avatar-560.webp"
-          srcset="assets/avatar-370.webp 370w, assets/avatar-560.webp 560w"
+          srcset="assets/avatar-185.webp 185w, assets/avatar-280.webp 280w,
+                  assets/avatar-370.webp 370w, assets/avatar-408.webp 408w,
+                  assets/avatar-560.webp 560w"
           sizes="(max-width: 400px) 34vw, (max-width: 640px) 136px, (max-width: 860px) 180px, 185px"
           fetchpriority="high"
           alt="Illustrated portrait of Zhuoran Li smiling"
@@ -104,10 +113,14 @@
             <img
               class="institution-logo qdu-logo"
               src="assets/qingdao-university-logo-216.webp"
+              srcset="assets/qingdao-university-logo-96.webp 131w,
+                      assets/qingdao-university-logo-144.webp 196w,
+                      assets/qingdao-university-logo-216.webp 294w"
+              sizes="(max-width: 640px) 74px, 96px"
               alt="Qingdao University emblem"
               width="294"
               height="216"
-              loading="lazy"
+              decoding="async"
             >
           </a>
           <div class="entry-content">
@@ -131,11 +144,12 @@
           >
             <img
               class="institution-logo tal-logo"
-              src="assets/tal-education-logo.webp"
+              src="assets/tal-education-mark-188.webp"
               alt="TAL Education Group logo"
-              width="750"
+              width="156"
               height="188"
               loading="lazy"
+              decoding="async"
             >
           </a>
           <div class="entry-content">
@@ -156,10 +170,14 @@
             <img
               class="institution-logo uestc-logo"
               src="assets/uestc-logo-216.webp"
+              srcset="assets/uestc-logo-96.webp 96w, assets/uestc-logo-144.webp 144w,
+                      assets/uestc-logo-216.webp 216w"
+              sizes="(max-width: 640px) 56px, 72px"
               alt="University of Electronic Science and Technology of China emblem"
               width="216"
               height="216"
               loading="lazy"
+              decoding="async"
             >
           </a>
           <div class="entry-content">
@@ -319,13 +337,14 @@
         });
       });
 
+      const normalizedAnswer = () => answer.value
+        .normalize("NFKC")
+        .toLowerCase()
+        .replace(/[\s.,\u00b7\u2022\u30fb\u2010-\u2015-]+/g, "");
+
       form.addEventListener("submit", (event) => {
         event.preventDefault();
-        const normalized = answer.value
-          .normalize("NFKC")
-          .toLowerCase()
-          .replace(/[\s.,\u00b7\u2022\u30fb\u2010-\u2015-]+/g, "");
-
+        const normalized = normalizedAnswer();
         if (!acceptedAnswers.has(normalized)) {
           error.textContent = normalized
             ? "Incorrect answer. Please try again."
@@ -340,7 +359,23 @@
         window.location.assign("resources/");
       });
 
-      answer.addEventListener("input", clearError);
+      // Warm just the page and its stylesheet once the answer is correct.
+      let prefetched = false;
+      answer.addEventListener("input", () => {
+        clearError();
+        if (prefetched || navigator.connection?.saveData || !acceptedAnswers.has(normalizedAnswer())) return;
+        prefetched = true;
+        for (const [href, as] of [
+          ["resources/", "document"],
+          ["resources/resources.css?v=20261212-reading", "style"]
+        ]) {
+          const link = document.createElement("link");
+          link.rel = "prefetch";
+          link.href = href;
+          link.as = as;
+          document.head.append(link);
+        }
+      });
       dialog.querySelector("[data-textbook-cancel]").addEventListener("click", (event) => {
         event.preventDefault();
         dialog.close();

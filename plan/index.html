@@ -6,9 +6,18 @@
   <meta name="description" content="A daily theoretical physics review plan for 2027.">
   <title>2027 Theoretical Physics Study Plan | Zhuoran Li</title>
   <link rel="icon" href="data:,">
-  <script src="../theme.js?v=20261119-theme-session"></script>
+  <script>
+    {
+      let theme;
+      try { theme = sessionStorage.getItem("homepage-theme"); } catch {}
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    }
+  </script>
   <link rel="stylesheet" href="../style.css?v=20261212-reading">
   <link rel="stylesheet" href="plan.css?v=20261212-reading">
+  <script src="../theme.js?v=20261119-theme-session" defer></script>
+  <link rel="prefetch" href="../resources/" as="document">
+  <link rel="prefetch" href="../resources/resources.css?v=20261212-reading" as="style">
 </head>
 <body id="top">
   <header class="topbar">

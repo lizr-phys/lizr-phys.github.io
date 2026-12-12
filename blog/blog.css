@@ -1,3 +1,7 @@
+.blog-shell {
+  width: min(100%, 60rem);
+}
+
 .blog-content > section {
   padding-bottom: 0;
   border-bottom: 0;
@@ -58,7 +62,7 @@
 }
 
 .article-content {
-  max-width: 42rem;
+  max-width: 46rem;
   margin-inline: auto;
   padding-bottom: 44px;
   border-bottom: 1px solid var(--divider, #000000);

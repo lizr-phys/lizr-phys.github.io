@@ -6,11 +6,18 @@
   <meta name="description" content="Academic notes by Zhuoran Li on physics, mathematics, computation, and education.">
   <title>Blog</title>
   <link rel="icon" href="data:,">
-  <script src="../theme.js?v=20261119-theme-session"></script>
+  <script>
+    {
+      let theme;
+      try { theme = sessionStorage.getItem("homepage-theme"); } catch {}
+      document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    }
+  </script>
   <link rel="stylesheet" href="../style.css?v=20261212-reading">
-  <link rel="stylesheet" href="blog.css?v=20261120-title-transition">
+  <link rel="stylesheet" href="blog.css?v=20261212-wide">
+  <script src="../theme.js?v=20261119-theme-session" defer></script>
   <link rel="prefetch" href="../assets/vendor/katex-0.19.1/katex-swap.min.css" as="style">
-  <link rel="prefetch" href="math-article.css?v=20261212-fast" as="style">
+  <link rel="prefetch" href="math-article.css?v=20261212-wide" as="style">
   <script type="speculationrules">
     {
       "prefetch": [
