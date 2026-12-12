@@ -2,6 +2,24 @@
   white-space: nowrap;
 }
 
+/* Defer offscreen math, but use exact block heights for fragment navigation. */
+@media screen {
+  .post-content:not(:has(:target)) > p:has(.katex) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 3.5lh;
+    overflow-clip-margin: 4px;
+  }
+
+  .post-content:not(:has(:target)) .equation {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 2em;
+  }
+
+  .post-content:has(.numbered-equation) .equation {
+    contain-intrinsic-block-size: auto 7em;
+  }
+}
+
 .math-article .post-content h3 {
   margin: 2.3rem 0 0.8rem;
   font-size: 1.28rem;
@@ -109,6 +127,10 @@
 }
 
 @media screen and (max-width: 500px) {
+  .post-content:not(:has(:target)) > p:has(.katex) {
+    contain-intrinsic-block-size: auto 6lh;
+  }
+
   .math-article:has(.numbered-equation) .katex-display > .katex {
     font-size: clamp(0.94em, 4.35vw, 1.08em);
   }

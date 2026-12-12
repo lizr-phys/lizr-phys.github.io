@@ -9,6 +9,15 @@
   <script src="../theme.js?v=20261119-theme-session"></script>
   <link rel="stylesheet" href="../style.css?v=20261212-reading">
   <link rel="stylesheet" href="blog.css?v=20261120-title-transition">
+  <link rel="prefetch" href="../assets/vendor/katex-0.19.1/katex-swap.min.css" as="style">
+  <link rel="prefetch" href="math-article.css?v=20261212-fast" as="style">
+  <script type="speculationrules">
+    {
+      "prefetch": [
+        { "where": { "selector_matches": ".post-list h3 a" }, "eagerness": "moderate" }
+      ]
+    }
+  </script>
 </head>
 <body id="top">
   <header class="topbar">
