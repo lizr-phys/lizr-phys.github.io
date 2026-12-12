@@ -7,8 +7,8 @@
   <title>Blog</title>
   <link rel="icon" href="data:,">
   <script src="../theme.js?v=20261119-theme-session"></script>
-  <link rel="stylesheet" href="../style.css?v=20261203-study-shell">
-  <link rel="stylesheet" href="blog.css?v=20261118-theme">
+  <link rel="stylesheet" href="../style.css?v=20261212-reading">
+  <link rel="stylesheet" href="blog.css?v=20261120-title-transition">
 </head>
 <body id="top">
   <header class="topbar">
@@ -29,31 +29,38 @@
         <p class="blog-introduction">Short notes, reading records, and research reflections.</p>
 
         <ol class="post-list">
-          <li>
+          <li id="post-bose-fermi">
+            <time datetime="2026-12-12">December 12, 2026</time>
+            <article>
+              <h3><a href="bose-einstein-and-fermi-dirac-distributions/" style="--article-title-transition: post-bose-fermi">The Bose–Einstein and Fermi–Dirac Distributions</a></h3>
+              <p>Why do the two denominators differ by a sign?</p>
+            </article>
+          </li>
+          <li id="post-thermodynamics">
             <time datetime="2026-11-11">November 11, 2026</time>
             <article>
-              <h3><a href="thermodynamics-from-heat-to-equilibrium/">Thermodynamics: From Heat to Equilibrium</a></h3>
+              <h3><a href="thermodynamics-from-heat-to-equilibrium/" style="--article-title-transition: post-thermodynamics">Thermodynamics: From Heat to Equilibrium</a></h3>
               <p>How constraints give thermodynamic change its direction.</p>
             </article>
           </li>
-          <li>
+          <li id="post-quantum-mechanics">
             <time datetime="2026-11-01">November 1, 2026</time>
             <article>
-              <h3><a href="quantum-mechanics-from-wavefunctions-to-symmetries/">Quantum Mechanics: From Wavefunctions to Symmetries</a></h3>
+              <h3><a href="quantum-mechanics-from-wavefunctions-to-symmetries/" style="--article-title-transition: post-quantum-mechanics">Quantum Mechanics: From Wavefunctions to Symmetries</a></h3>
               <p>A journey from introductory to advanced quantum mechanics.</p>
             </article>
           </li>
-          <li>
+          <li id="post-before-the-proof">
             <time datetime="2026-08-12">August 12, 2026</time>
             <article>
-              <h3><a href="before-the-proof/">Before the Proof</a></h3>
+              <h3><a href="before-the-proof/" style="--article-title-transition: post-before-the-proof">Before the Proof</a></h3>
               <p>I have always felt that mathematics begins before proof.</p>
             </article>
           </li>
-          <li>
+          <li id="post-about-this-blog">
             <time datetime="2026-08-11">August 11, 2026</time>
             <article>
-              <h3><a href="about-this-blog/">About This Blog</a></h3>
+              <h3><a href="about-this-blog/" style="--article-title-transition: post-about-this-blog">About This Blog</a></h3>
               <p>This blog will collect concise notes on topics I study and questions I am exploring.</p>
             </article>
           </li>
@@ -61,7 +68,7 @@
       </section>
 
       <footer class="site-footer">
-        <p>Last updated: November 2026.</p>
+        <p>Last updated: December 2026.</p>
       </footer>
     </div>
   </main>

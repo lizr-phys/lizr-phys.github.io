@@ -1,27 +1,13 @@
-.plan-nav a[aria-current="page"] {
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-
 .plan-intro {
   max-width: 68ch;
   margin-bottom: 24px;
   color: var(--muted);
 }
 
-.plan-table-scroll {
-  overflow-x: auto;
-}
-
-.plan-table-scroll:focus-visible {
-  outline: 1px solid currentColor;
-  outline-offset: 3px;
-}
-
 .plan-table {
   width: 100%;
-  min-width: 22rem;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 0.95rem;
   line-height: 1.4;
 }
@@ -33,6 +19,10 @@
 }
 
 .plan-table thead th {
+  position: sticky;
+  top: var(--bar-height);
+  z-index: 1;
+  background: var(--page-bg);
   border-bottom-color: var(--divider);
 }
 
@@ -56,8 +46,27 @@
   font-variant-numeric: tabular-nums;
 }
 
-.plan-table tbody + tbody tr:first-child > * {
-  border-top: 1px solid var(--divider);
+.plan-table tbody tr:last-child > * {
+  border-bottom-color: var(--divider);
+}
+
+.plan-table td:nth-child(2) {
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+@media (hover: hover) {
+  .plan-table tbody tr:hover {
+    background: color-mix(in srgb, var(--text) 4%, transparent);
+  }
+}
+
+.plan-table tbody tr:focus-within {
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+}
+
+.plan-table a {
+  scroll-margin-top: 3rem;
 }
 
 .plan-subject {
@@ -79,28 +88,24 @@
 }
 
 @media (max-width: 640px) {
-  .plan-nav .nav-name {
-    display: block;
-  }
-
-  .plan-nav .nav-links {
-    width: auto;
-    justify-content: flex-end;
-    gap: clamp(8px, 3vw, 24px);
-  }
-
-  .plan-table {
-    min-width: 21rem;
-  }
-
   .plan-table :is(th, td) {
-    padding: 7px 4px;
+    padding: 10px clamp(3px, 1.1vw, 7px);
+  }
+
+  .plan-table th:first-child {
+    padding-left: 0;
+  }
+
+  .plan-table tr > :last-child {
+    padding-right: 0;
   }
 
   .plan-table thead th {
-    font-size: 0.8rem;
+    font-size: 0.84rem;
   }
+}
 
+@media (max-width: 500px) {
   .plan-table .wide-label {
     display: none;
   }
@@ -109,7 +114,40 @@
     display: inline;
   }
 
+  .plan-table tbody th,
+  .plan-table td:last-child {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .plan-table-scroll {
+    margin-inline: -6px;
+  }
+
+  .plan-table tbody th {
+    white-space: normal;
+  }
+
+  .plan-table :is(th, td) {
+    padding-inline: 3px;
+  }
+
   .plan-table td:nth-child(2) {
-    overflow-wrap: anywhere;
+    font-size: 0.92rem;
+  }
+
+  .plan-table thead th {
+    font-size: 0.8rem;
+  }
+}
+
+@media print {
+  .plan-table thead th {
+    position: static;
+  }
+
+  .plan-table tr {
+    break-inside: avoid;
   }
 }
