@@ -13,13 +13,15 @@
       document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     }
   </script>
-  <link rel="stylesheet" href="../../style.css?v=20261212-reading">
-  <link rel="stylesheet" href="../blog.css?v=20261212-wide">
+  <link rel="stylesheet" href="../../style.css?v=20261213-motion">
+  <link rel="stylesheet" href="../blog.css?v=20261213-duration">
   <link rel="stylesheet" href="../../assets/vendor/katex-0.19.1/katex-swap.min.css">
-  <link rel="stylesheet" href="../math-article.css?v=20261212-wide">
+  <link rel="stylesheet" href="../math-article.css?v=20261213-motion">
   <link rel="preload" href="../../assets/vendor/katex-0.19.1/fonts/KaTeX_Main-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/vendor/katex-0.19.1/fonts/KaTeX_Math-Italic.woff2" as="font" type="font/woff2" crossorigin>
   <script src="../../theme.js?v=20261119-theme-session" defer></script>
+  <script src="../../navigation.js?v=20261213-motion" defer></script>
+  <script src="../reading.js?v=20261213-motion" defer></script>
   <link rel="prefetch" href="../" as="document">
 </head>
 <body id="top">
@@ -41,7 +43,10 @@
           <p class="article-context"><a href="../#post-quantum-mechanics">Back to all notes</a></p>
           <h2 id="article-title"><span style="--article-title-transition: post-quantum-mechanics">Quantum Mechanics: From Wavefunctions to Symmetries</span></h2>
           <p class="article-subtitle"><em>A journey from introductory to advanced quantum mechanics</em></p>
-          <p class="article-date"><time datetime="2026-11-01">November 1, 2026</time></p>
+          <p class="article-date post-meta">
+            <time datetime="2026-11-01">November 1, 2026</time>
+            <time class="reading-time" datetime="PT21M">21 min read</time>
+          </p>
         </header>
 
         <details class="reading-index">

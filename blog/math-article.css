@@ -2,6 +2,48 @@
   white-space: nowrap;
 }
 
+/* Share the existing one-pixel border with the reading indicator. */
+.reading-bar {
+  border-image: linear-gradient(to right, var(--text) var(--read), var(--rule) var(--read)) 1;
+}
+
+.equation-preview {
+  position: fixed;
+  z-index: 9;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 14px 18px;
+  background: var(--dialog-bg);
+  border: 1px solid var(--rule);
+  box-shadow: 0 3px 14px rgb(0 0 0 / 8%);
+  font-size: 1rem;
+}
+
+@media screen {
+  .equation-preview:not([hidden]) {
+    display: flex;
+    gap: 1.3rem;
+    align-items: center;
+  }
+}
+
+.preview-number {
+  font-size: 0.9em;
+  color: var(--muted);
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .equation-preview {
+    animation: show-equation 110ms ease-out;
+  }
+
+  @keyframes show-equation {
+    from { opacity: 0; }
+  }
+}
+
 /* Keep the abstract in normal layout. Fragment jumps need exact block heights. */
 @media screen {
   .post-content:not(:has(:target)) > h3 ~ p:has(.katex) {
@@ -161,6 +203,10 @@
 }
 
 @media print {
+  .equation-preview {
+    display: none;
+  }
+
   .math-article .post-content p {
     orphans: 3;
     widows: 3;

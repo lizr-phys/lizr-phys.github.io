@@ -64,6 +64,8 @@ Edit the profile links in the `<aside>` element of `index.html` to update Email,
 
 The blog is part of the same GitHub Pages site at `/blog/`. Edit `blog/index.html` to update the post list and add each article in its own folder under `blog/`.
 
+Reading times appear beside the date in the post list and in each article header. Estimate 200 English words per minute, plus one second per inline formula and eight seconds per displayed equation. Exclude the contents and bibliography, then round up to the next whole minute. Keep the visible label and the duration in sync in both files, as in `<time class="reading-time" datetime="PT2M">2 min read</time>`.
+
 Browser tab titles match their page paths or a title keyword:
 
 | Browser tab title | Page path |

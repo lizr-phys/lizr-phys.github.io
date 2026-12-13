@@ -13,11 +13,12 @@
       document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     }
   </script>
-  <link rel="stylesheet" href="../style.css?v=20261212-reading">
-  <link rel="stylesheet" href="blog.css?v=20261212-wide">
+  <link rel="stylesheet" href="../style.css?v=20261213-motion">
+  <link rel="stylesheet" href="blog.css?v=20261213-duration">
   <script src="../theme.js?v=20261119-theme-session" defer></script>
+  <script src="../navigation.js?v=20261213-motion" defer></script>
   <link rel="prefetch" href="../assets/vendor/katex-0.19.1/katex-swap.min.css" as="style">
-  <link rel="prefetch" href="math-article.css?v=20261212-wide" as="style">
+  <link rel="prefetch" href="math-article.css?v=20261213-motion" as="style">
   <script type="speculationrules">
     {
       "prefetch": [
@@ -46,30 +47,42 @@
 
         <ol class="post-list">
           <li id="post-bose-fermi">
-            <time datetime="2026-12-12">December 12, 2026</time>
+            <div class="post-meta">
+              <time datetime="2026-12-12">December 12, 2026</time>
+              <time class="reading-time" datetime="PT34M">34 min read</time>
+            </div>
             <article>
-              <h3><a href="bose-einstein-and-fermi-dirac-distributions/" style="--article-title-transition: post-bose-fermi">The Bose–Einstein and Fermi–Dirac Distributions</a></h3>
+              <h3><a href="bose-einstein-and-fermi-dirac-distributions/" style="--article-title-transition: post-bose-fermi"><span>The Bose–Einstein and Fermi–Dirac Distributions</span></a></h3>
               <p>Why do the two denominators differ by a sign?</p>
             </article>
           </li>
           <li id="post-quantum-mechanics">
-            <time datetime="2026-11-01">November 1, 2026</time>
+            <div class="post-meta">
+              <time datetime="2026-11-01">November 1, 2026</time>
+              <time class="reading-time" datetime="PT21M">21 min read</time>
+            </div>
             <article>
-              <h3><a href="quantum-mechanics-from-wavefunctions-to-symmetries/" style="--article-title-transition: post-quantum-mechanics">Quantum Mechanics: From Wavefunctions to Symmetries</a></h3>
+              <h3><a href="quantum-mechanics-from-wavefunctions-to-symmetries/" style="--article-title-transition: post-quantum-mechanics"><span>Quantum Mechanics: From Wavefunctions to Symmetries</span></a></h3>
               <p>A journey from introductory to advanced quantum mechanics.</p>
             </article>
           </li>
           <li id="post-before-the-proof">
-            <time datetime="2026-08-12">August 12, 2026</time>
+            <div class="post-meta">
+              <time datetime="2026-08-12">August 12, 2026</time>
+              <time class="reading-time" datetime="PT2M">2 min read</time>
+            </div>
             <article>
-              <h3><a href="before-the-proof/" style="--article-title-transition: post-before-the-proof">Before the Proof</a></h3>
+              <h3><a href="before-the-proof/" style="--article-title-transition: post-before-the-proof"><span>Before the Proof</span></a></h3>
               <p>I have always felt that mathematics begins before proof.</p>
             </article>
           </li>
           <li id="post-about-this-blog">
-            <time datetime="2026-08-11">August 11, 2026</time>
+            <div class="post-meta">
+              <time datetime="2026-08-11">August 11, 2026</time>
+              <time class="reading-time" datetime="PT1M">1 min read</time>
+            </div>
             <article>
-              <h3><a href="about-this-blog/" style="--article-title-transition: post-about-this-blog">About This Blog</a></h3>
+              <h3><a href="about-this-blog/" style="--article-title-transition: post-about-this-blog"><span>About This Blog</span></a></h3>
               <p>This blog will collect concise notes on topics I study and questions I am exploring.</p>
             </article>
           </li>

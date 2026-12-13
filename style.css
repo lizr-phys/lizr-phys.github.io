@@ -56,10 +56,8 @@ a,
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  transition: text-underline-offset 160ms ease;
 }
 
-a:hover,
 .textbook-dialog button:hover {
   text-underline-offset: 5px;
 }
@@ -70,12 +68,75 @@ summary:focus-visible {
   outline-offset: 4px;
 }
 
+/* A fine resting rule keeps links recognizable before the ink is drawn. */
+@media screen and (hover: hover) and (forced-colors: none) {
+  main a:is(:hover, :focus-visible) {
+    --ink-width: 100%;
+  }
+
+  main a:where(:not(.logo-frame, .equation-number, .reading-index a, .post-list h3 a)),
+  .post-list h3 a > span {
+    text-decoration: none;
+    padding-bottom: 0.08em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    background:
+      linear-gradient(currentColor 0 0) left bottom / var(--ink-width, 0%) 1px no-repeat,
+      linear-gradient(color-mix(in srgb, currentColor 50%, transparent) 0 0)
+        left bottom / 100% 1px no-repeat;
+    transition: background-size 180ms ease-out;
+  }
+
+  .post-list h3 a {
+    text-decoration: none;
+  }
+}
+
 .topbar {
   position: sticky;
   top: 0;
   z-index: 10;
   background: var(--page-bg);
   border-bottom: 1px solid var(--divider);
+}
+
+/* Native navigation remains immediate, including in browsers without transitions. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .topbar {
+    view-transition-name: site-topbar;
+  }
+
+  ::view-transition {
+    background: var(--page-bg);
+  }
+
+  /* Shared article titles take a little longer than the page crossfade. */
+  ::view-transition-group(*) {
+    animation-duration: 280ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: 170ms;
+    animation-timing-function: ease-out;
+  }
+
+  ::view-transition-group(site-topbar) {
+    animation: none;
+    z-index: 1;
+  }
+
+  ::view-transition-old(site-topbar) {
+    display: none;
+  }
+
+  ::view-transition-new(site-topbar) {
+    animation: none;
+  }
 }
 
 .section-nav {
@@ -150,6 +211,7 @@ summary:focus-visible {
 }
 
 .nav-links {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -176,60 +238,22 @@ summary:focus-visible {
   white-space: nowrap;
 }
 
-.nav-links a:hover,
-.nav-links a:focus-visible,
-.nav-links a[aria-current="page"] {
+.nav-links:not(:has(.nav-section-line)) a:is(:hover, :focus-visible, [aria-current]) {
   text-decoration: underline;
   text-underline-offset: 5px;
 }
 
-.home-nav .nav-links {
-  position: relative;
-}
-
-.home-nav .nav-links a:hover,
-.home-nav .nav-links a:focus-visible {
-  text-decoration: none;
-}
-
-.nav-label {
-  display: inline-block;
-  position: relative;
-}
-
-.nav-link-line,
 .nav-section-line {
   position: absolute;
+  top: 0;
   left: 0;
   height: 1px;
   background: currentColor;
   pointer-events: none;
-}
-
-.nav-link-line {
-  bottom: 1px;
-  width: 100%;
-  visibility: hidden;
-}
-
-.home-nav a:not([aria-current="location"]):focus-visible .nav-link-line {
-  visibility: visible;
-}
-
-@media (hover: hover) {
-  .home-nav a:not([aria-current="location"]):hover .nav-link-line {
-    visibility: visible;
-    opacity: 0.55;
-  }
-}
-
-.nav-section-line {
-  top: 0;
   transform-origin: left;
 }
 
 @media (forced-colors: active) {
-  .nav-link-line,
   .nav-section-line {
     forced-color-adjust: none;
     background: LinkText;

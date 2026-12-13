@@ -32,11 +32,38 @@
   border-top-color: var(--divider);
 }
 
-.blog-content time {
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.55em;
   font-size: 0.92rem;
   font-variant-numeric: lining-nums tabular-nums;
   color: var(--muted);
+}
+
+.post-meta time {
   white-space: nowrap;
+}
+
+.reading-time::before {
+  content: "·";
+  margin-right: 0.55em;
+}
+
+@media (min-width: 641px) {
+  .post-list .post-meta {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .post-list .reading-time {
+    font-size: 0.94em;
+  }
+
+  .post-list .reading-time::before {
+    content: none;
+  }
 }
 
 .post-list article,
@@ -54,6 +81,11 @@
 #article-title > span {
   display: inline-block;
   text-wrap: balance;
+}
+
+/* Keep the date aligned with the first line when a title wraps. */
+.post-list h3 a {
+  vertical-align: top;
 }
 
 .post-list p {
@@ -116,10 +148,6 @@
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-
   :root:has(.post-list > :target) {
     scroll-behavior: auto;
   }
@@ -130,41 +158,13 @@
     view-transition-name: var(--article-title-transition, none);
   }
 
-  .topbar {
-    view-transition-name: blog-topbar;
-  }
-
-  ::view-transition {
-    background: var(--page-bg);
-  }
-
-  ::view-transition-group(*) {
-    animation-duration: 320ms;
-    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  ::view-transition-group(blog-topbar) {
-    animation: none;
-    z-index: 1;
-  }
-
-  ::view-transition-old(blog-topbar) {
-    display: none;
-  }
-
-  ::view-transition-new(blog-topbar) {
-    animation: none;
-  }
-
-  ::view-transition-old(root),
   ::view-transition-old(*):only-child {
     animation: blog-turn-out 100ms ease-out both;
     mix-blend-mode: normal;
   }
 
-  ::view-transition-new(root),
   ::view-transition-new(*):only-child {
-    animation: blog-turn-in 190ms ease-out 70ms both;
+    animation: blog-turn-in 150ms ease-out 30ms both;
     mix-blend-mode: normal;
   }
 
