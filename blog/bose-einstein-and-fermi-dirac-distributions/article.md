@@ -2,17 +2,21 @@
 
 *A unified derivation using representations of the symmetric group*
 
-*This is the English version of my final paper for Thermodynamics and Statistical Physics.*
+*Adapted from my final paper for Thermodynamics and Statistical Physics.*
 
-**Abstract.** Two ideal gases can have the same one-particle spectrum and different equilibrium occupations. The difference comes from the symmetry of the many-particle wave function under exchange. I use the trivial and sign representations of the symmetric group to construct projectors onto the physical states of each gas. This gives both partition functions without assuming in advance how many particles a single state can hold. For noninteracting particles, the contribution of a permutation factors over its cycles. A cycle of length $j$ carries a positive sign for bosons and a factor of $(-1)^{j-1}$ for fermions. I then sum over particle number and differentiate the grand potential with respect to a one-particle energy. The resulting mean occupations show how even-length cycles account for the difference in sign between the two denominators. In the nondegenerate limit, one-cycles dominate and both distributions approach the Boltzmann distribution.
+**Abstract.** Exchange two identical fermions and their wave function picks up a minus sign. Open a textbook to the Fermi–Dirac distribution and there, in the denominator, is a *plus* sign. What became of the minus sign?
+
+I follow it from a pair of particles to a whole ideal gas. The trivial and sign representations of the symmetric group give us the bosonic and fermionic projectors. With these in hand, we can take the partition function apart, permutation by permutation. Only cycles of even length change sign between the two gases. Their contributions explain the difference between the two mean occupations and why it fades in the classical limit.
 
 **Keywords.** Identical particles, exchange symmetry, representations of the symmetric group, Bose–Einstein distribution, Fermi–Dirac distribution.
 
 ## 1. Introduction
 
-Two identical fermions can occupy the same energy level if it is degenerate. They must occupy different states within that level. Any number of bosons can occupy a single state. These rules determine how many microstates correspond to a given set of occupation numbers [[1]](#ref-1), [[2]](#ref-2). In quantum mechanics, the rules themselves follow from the symmetry of the many-particle wave function under exchange [[3]](#ref-3). Can we go directly from that symmetry to the mean number of particles at each energy level?
+Write down the ket $|s,s\rangle$ for two particles in the same one-particle state. Now exchange the labels and write it down again. Nothing on the page has changed. For fermions, though, the amplitude of this configuration must have changed sign. The only number equal to its own negative is zero.
 
-I follow the notation of the sixth edition of Zhicheng Wang’s *Thermodynamics and Statistical Physics* [[4]](#ref-4). Level $l$ has energy $\varepsilon_l$, degeneracy $\omega_l$, and occupation $a_l$. In Section 6.7, Wang fixes the particle number $N$, volume $V$, and energy $E$, then asks which distribution has the largest number of microstates. Stirling’s approximation and the method of Lagrange multipliers give
+There is a small but important distinction here. Two fermions can have the same *energy* if the level is degenerate. They cannot occupy the same *state*. Any number of bosons can. These rules tell us how to count the microstates for a given set of occupations [[1]](#ref-1), [[2]](#ref-2). They follow from the exchange symmetry of the wave function [[3]](#ref-3). I wanted to know how much further that one symmetry could take us.
+
+It helps to put two pages of the same textbook side by side. I use the notation of the sixth edition of Zhicheng Wang’s *Thermodynamics and Statistical Physics* [[4]](#ref-4). Level $l$ has energy $\varepsilon_l$, degeneracy $\omega_l$, and occupation $a_l$. In Section 6.7, Wang fixes the particle number $N$, volume $V$, and energy $E$. Which distribution has the most microstates? Stirling’s approximation and the method of Lagrange multipliers give
 
 $$
 \begin{gathered}
@@ -25,11 +29,11 @@ a_l^\star=\frac{\omega_l}{\mathrm{e}^{\alpha+\beta\varepsilon_l}-\eta},\\
 \tag{1}
 $$
 
-The star denotes the most probable value in the continuous approximation. The constraints $\sum_l a_l^\star=N$ and $\sum_l\varepsilon_l a_l^\star=E$ determine $\alpha$ and $\beta$. This approximation requires $a_l\gg1$ and $\omega_l\gg1$. For fermions it also requires $\omega_l-a_l\gg1$ [[4, pp. 153–154, Eqs. (6.7.5) and (6.7.8)]](#ref-4).
+Keep an eye on the star. It denotes the most probable value in the continuous approximation. The constraints $\sum_l a_l^\star=N$ and $\sum_l\varepsilon_l a_l^\star=E$ determine $\alpha$ and $\beta$. This approximation requires $a_l\gg1$ and $\omega_l\gg1$. For fermions it also requires $\omega_l-a_l\gg1$ [[4, pp. 153–154, Eqs. (6.7.5) and (6.7.8)]](#ref-4).
 
-Section 9.12 of the same book asks for the mean occupation in the grand canonical ensemble. Wang lists the allowed occupations of each level and weights each by the corresponding number of microstates. The resulting mean has the same form as [Eq. (1)](#equation-1). This derivation requires no Stirling approximation [[4, pp. 243–245]](#ref-4).
+Turn to Section 9.12 and almost the same formula appears again. This time Wang is asking for a *mean* in the grand canonical ensemble. He lists the allowed occupations of each level and weights each by the corresponding number of microstates. The answer has the form of [Eq. (1)](#equation-1), even though Stirling’s approximation never enters the calculation [[4, pp. 243–245]](#ref-4).
 
-I will also calculate a grand canonical mean. I begin by projecting onto states with the required exchange symmetry. At fixed particle number, the partition function then becomes a sum over permutations. This construction yields the occupation rules themselves and lets us follow the contribution of each type of permutation to the mean occupation.
+I’ll ask the second question, but leave the list of allowed occupations blank. We’ll start with a fixed number of particles, give them labels, and let the symmetric group act on those labels. The first hint of how the answer emerges is already there in the [two-particle trace](#transpositions-and-three-cycles).
 
 ## 2. From Exchange Symmetry to the Canonical Partition Function
 
@@ -37,7 +41,7 @@ I will also calculate a grand canonical mean. I begin by projecting onto states 
 
 Fix the volume $V$ and the boundary conditions. Consider identical, noninteracting particles in a common external potential. The one-particle Hilbert space $\mathcal H_1$ includes internal degrees of freedom such as spin. Let the one-particle Hamiltonian $\hat h$ be self-adjoint and bounded below. Write its eigenvalue equation in a complete orthonormal basis as $\hat h|s\rangle=\varepsilon_s|s\rangle$.
 
-The index $s$ labels a single state. The set $\mathcal S_l=\{s:\varepsilon_s=\varepsilon_l\}$ contains all the states at level $l$, so $|\mathcal S_l|=\omega_l$.
+I’ll use $s$ for one state and $l$ for a whole level. Collect all the states of energy $\varepsilon_l$ in $\mathcal S_l=\{s:\varepsilon_s=\varepsilon_l\}$. Then $|\mathcal S_l|=\omega_l$.
 
 Let $T>0$ be the absolute temperature, $k$ Boltzmann’s constant, and $\beta=1/(kT)$. The one-particle Boltzmann operator $\hat A=\mathrm{e}^{-\beta\hat h}$ has eigenvalues $x_s=\mathrm{e}^{-\beta\varepsilon_s}$. At the temperature of interest, I assume that
 
@@ -53,7 +57,7 @@ This condition ensures that the eigenbasis just used exists and that the canonic
 
 ### Temporarily labeling the particles
 
-Give the $N\ge1$ particles labels and form the tensor product $\mathcal K_N=\mathcal H_1^{\otimes N}$. Its product basis satisfies
+To exchange two particles, we need a way to say which two. Give the $N\ge1$ particles temporary labels and form the tensor product $\mathcal K_N=\mathcal H_1^{\otimes N}$. Its product basis satisfies
 
 $$
 \begin{gathered}
@@ -80,7 +84,7 @@ $$
 
 The lower bound on the energy makes both Boltzmann operators bounded. They agree on a complete basis, so $\mathrm{e}^{-\beta\hat H_N}=\hat A^{\otimes N}$.
 
-For two particles in distinct states $s$ and $t$, a trace over the full space $\mathcal K_2$ counts $|s,t\rangle$ and $|t,s\rangle$ separately. Once we specify the exchange symmetry, these two orthogonal product states give just one independent physical state,
+What have the labels cost us? For two particles in distinct states $s$ and $t$, a trace over $\mathcal K_2$ counts $|s,t\rangle$ and $|t,s\rangle$ separately. Once we choose the exchange symmetry, these two orthogonal product states give us just one independent physical state,
 
 $$
 |\psi_\eta\rangle=\frac{1}{\sqrt{2}}\bigl(|s,t\rangle+\eta|t,s\rangle\bigr).
@@ -88,7 +92,7 @@ $$
 
 ### How permutations act
 
-For $N$ particles, we must impose the exchange condition on every pair. Let $S_N$ be the symmetric group on the particle labels. A permutation $\pi$ moves factor $i$ to position $\pi(i)$. The state that arrives at position $i$ therefore comes from $\pi^{-1}(i)$. The corresponding linear operator acts by
+With $N$ particles the exchange condition has to hold for every pair. Let $S_N$ be the symmetric group on the particle labels. A permutation $\pi$ sends factor $i$ to position $\pi(i)$. To read the new ket from left to right, we need to know where the entry in position $i$ *came from*. That is why the inverse permutation appears in
 
 $$
 \hat U_\pi|\boldsymbol s\rangle
@@ -110,7 +114,7 @@ $$
 \end{aligned}
 $$
 
-The second line simply reorders the factors by setting $r=\pi^{-1}(i)$. The operator $\hat U_\pi$ preserves inner products on finite linear combinations of basis vectors, so it extends by continuity to all of $\mathcal K_N$. Setting $\tau=\pi^{-1}$ in the first line gives $\hat U_\pi\hat U_{\pi^{-1}}=\hat I_N$, where $\hat I_N$ is the identity. Thus $\hat U_\pi^\dagger=\hat U_{\pi^{-1}}$, and $\pi\mapsto\hat U_\pi$ is a unitary representation.
+The second identity just reorders the factors by setting $r=\pi^{-1}(i)$. The operator $\hat U_\pi$ preserves inner products on finite linear combinations of basis vectors, so it extends by continuity to all of $\mathcal K_N$. Setting $\tau=\pi^{-1}$ in the first identity gives $\hat U_\pi\hat U_{\pi^{-1}}=\hat I_N$, where $\hat I_N$ is the identity. Thus $\hat U_\pi^\dagger=\hat U_{\pi^{-1}}$, and $\pi\mapsto\hat U_\pi$ is a unitary representation.
 
 On the same basis we find
 
@@ -139,7 +143,7 @@ $$
 \tag{5}
 $$
 
-To project a product state onto this space, sum its permutations with weights $\chi_\eta(\pi)$. If the state already has the required symmetry, each of the $N!$ weighted terms equals the original state. The normalized projector is therefore
+Averaging a product state over all permutations makes it symmetric. Weighting each term by the sign of the permutation makes the average antisymmetric. A state that already has the right symmetry should come through unchanged. For that state the $N!$ weighted terms are identical, so the projector must be
 
 $$
 \hat P_{\eta,N}=\frac{1}{N!}\sum_{\pi\in S_N}\chi_\eta(\pi)\hat U_\pi .
@@ -171,7 +175,7 @@ $$
 \end{aligned}
 $$
 
-This proves that $\hat P_{\eta,N}$ is an orthogonal projector. For example, when $s\ne t$, we have $\hat P_{\eta,2}|s,t\rangle=(|s,t\rangle+\eta|t,s\rangle)/2=|\psi_\eta\rangle/\sqrt{2}$. The factor $1/2$ makes the projection idempotent. Normalizing the projected vector gives the two-particle wave function written above.
+This proves that $\hat P_{\eta,N}$ is an orthogonal projector. For $s\ne t$, we have $\hat P_{\eta,2}|s,t\rangle=(|s,t\rangle+\eta|t,s\rangle)/2=|\psi_\eta\rangle/\sqrt{2}$. Why $1/2$ here and $1/\sqrt{2}$ in the wave function? The first makes the projection idempotent. The second gives the state unit norm.
 
 ### Exclusion and the physical trace
 
@@ -187,7 +191,7 @@ $$
 \tag{8}
 $$
 
-Every antisymmetric state $|\psi\rangle$ then satisfies $\langle\boldsymbol s|\psi\rangle=\langle\boldsymbol s|\hat P_{-,N}|\psi\rangle=0$. Two fermions cannot occupy the same one-particle state. For bosons, $\hat P_{+,N}|s\rangle^{\otimes N}=|s\rangle^{\otimes N}$ for every $N$, so a single state can accommodate any number of particles.
+For every antisymmetric state $|\psi\rangle$ we have $\langle\boldsymbol s|\psi\rangle=\langle\boldsymbol s|\hat P_{-,N}|\psi\rangle=0$. Here is the vanishing amplitude we met in the introduction, now for any number of particles. A single repeated state label suffices. For bosons, even $N$ copies of the same state survive intact, $\hat P_{+,N}|s\rangle^{\otimes N}=|s\rangle^{\otimes N}$.
 
 To compute the canonical partition function $Z_N^{(\eta)}$, choose an orthonormal energy eigenbasis $\{|u_b\rangle\}$ of $\mathcal H_{\eta,N}$ with energies $E_{Nb}$. Complete it to an orthonormal basis of $\mathcal K_N$ with a basis $\{|v_c\rangle\}$ of the orthogonal complement. Since $\langle u_b|\hat P_{\eta,N}=\langle u_b|$ and $\langle v_c|\hat P_{\eta,N}=0$, we obtain
 
@@ -204,13 +208,13 @@ Z_N^{(\eta)}
 \tag{9}
 $$
 
-Taking the vacuum energy to be zero gives $Z_0^{(\eta)}=1$. Permutation invariance of the Hamiltonian allows us to take the trace on the physical subspace. The projected trace in [Eq. (9)](#equation-9) remains valid for interacting identical particles whenever the trace exists. The final equality also uses the factorization in [Eq. (3)](#equation-3). This is where the absence of interactions lets us evaluate each cycle separately.
+Set the vacuum energy to zero, so $Z_0^{(\eta)}=1$. There are two distinct steps in [Eq. (9)](#equation-9). Permutation symmetry lets us take the physical trace by inserting a projector. That step still works for interacting identical particles whenever the trace exists. Only in the last equality do we use the factorization in [Eq. (3)](#equation-3). For an ideal gas it lets us take the trace apart, one cycle at a time.
 
 ## 3. Permutation Cycles in the Canonical Partition Function
 
 ### 3.1. Transpositions and three-cycles
 
-Write $\mathcal T_N[\pi]=\operatorname{Tr}_{\mathcal K_N}(\hat U_\pi\hat A^{\otimes N})$. For two particles, $S_2$ contains just the identity $e$ and the transposition $(12)$. Their traces are
+Before tackling $N$ particles, let’s do the smallest calculation in which a sign can make a difference. Write $\mathcal T_N[\pi]=\operatorname{Tr}_{\mathcal K_N}(\hat U_\pi\hat A^{\otimes N})$. With two particles we can leave the labels alone or swap them. These are the only elements of $S_2$, and their traces are
 
 $$
 \begin{aligned}
@@ -224,7 +228,9 @@ $$
 \tag{10}
 $$
 
-Only terms with $s=t$ contribute to the exchange trace. This may look surprising for fermions. We are still tracing over the full tensor product, which includes states such as $|s,s\rangle$. The cancellation required by [Eq. (8)](#equation-8) occurs when we combine the direct and exchange terms.
+Look at the second trace. It picks out precisely the terms with $s=t$, the very states we just ruled out for fermions. How did they get back in?
+
+Each trace still runs over the full tensor product. The exclusion in [Eq. (8)](#equation-8) happens when we put the two traces together. Watch the coefficient of $x_s^2$.
 
 Substituting the two traces into [Eq. (9)](#equation-9) gives
 
@@ -238,7 +244,7 @@ Z_2^{(\eta)}
 \tag{11}
 $$
 
-Ordering the labels so that $s<t$ counts each pair of distinct states once. The coefficient of $x_s^2$ is zero for fermions and one for bosons. If $\hat h$ is independent of spin, two electron states in the same spatial orbital with opposite spin projections have equal energies but are orthogonal. Both can be occupied at once.
+For fermions the two copies of $x_s^2$ cancel. For bosons they add, and the factor of $1/2$ leaves exactly one copy. In the remaining sum, $s<t$ counts each pair of distinct states once. Two electrons in the same spatial orbital with opposite spin projections belong in this sum. Their spin states are orthogonal even when the Hamiltonian is spin independent and their energies coincide.
 
 For three particles, the cycle $(123)$ sends $|s,t,u\rangle$ to $|u,s,t\rangle$. Its trace is
 
@@ -264,7 +270,7 @@ Z_3^{(\eta)}=\frac{1}{3!}\Big[&Z_1(\beta)^3\\
 \tag{13}
 $$
 
-In both examples, each cycle leaves just one independent one-particle state label in the trace.
+A pattern is emerging. In a three-cycle, three Boltzmann factors survive but only one state label is free to vary. That is how a gas at inverse temperature $\beta$ comes to have $Z_1(3\beta)$ in its partition function.
 
 ### 3.2. Evaluating the trace one cycle at a time
 
@@ -289,7 +295,7 @@ $$
 \end{aligned}
 $$
 
-After summing successively over $r_2,\ldots,r_j$, the remaining matrix element has $r_1$ on both sides. The resulting sum is a one-particle trace. We find
+Sum over $r_2,\ldots,r_j$ in turn and we are back where we started, with $r_1$ on both sides of the matrix element. The sum over that last label gives a one-particle trace,
 
 $$
 \begin{aligned}
@@ -304,7 +310,7 @@ $$
 \tag{15}
 $$
 
-In the energy eigenbasis, $\langle r'|\hat A|r\rangle=x_r\delta_{r'r}$. A term contributes only if $r_1=\cdots=r_j$. This explains why the degeneracy occurs just once in [Eq. (15)](#equation-15). If we restrict all $j$ labels to the level $\varepsilon_l$, there are $\omega_l$ choices for the common label of one cycle. The same $j$ particles arranged as $j$ fixed points would admit $\omega_l^j$ choices.
+In the energy eigenbasis, $\langle r'|\hat A|r\rangle=x_r\delta_{r'r}$. To get a nonzero term we must have $r_1=\cdots=r_j$. Now imagine a level with just two states. Three fixed points at that level give $2^3=8$ choices of labels. Join them into a three-cycle and only two choices survive. In general a single cycle contributes $\omega_l$ choices, while $j$ fixed points give $\omega_l^j$. This is why the degeneracy appears only once in [Eq. (15)](#equation-15).
 
 Disjoint cycles involve disjoint sets of particle labels, so their state sums are independent. Let $m_j$ count the cycles of length $j$ in $\pi$, and let $|C|$ denote the length of $C$. We obtain
 
@@ -327,13 +333,13 @@ $$
 \tag{17}
 $$
 
-A fixed point has exchange factor $\eta^0=1$. Every cycle of even length is an odd permutation. These are precisely the cycles whose signs differ between the two gases.
+There is a small reversal of parity here. A two-cycle is odd, a three-cycle is even, and a fixed point carries the factor $\eta^0=1$. Precisely the cycles of *even* length change sign when we go from bosons to fermions.
 
 ### 3.3. Summing over cycle types
 
 Both [Eq. (16)](#equation-16) and [Eq. (17)](#equation-17) depend only on the cycle type $(m_1,\ldots,m_N)$. The permutations of a given type form a conjugacy class in $S_N$. Conjugation by $\gamma\in S_N$ relabels each cycle $(i_1\,\ldots\,i_j)$ as $(\gamma(i_1)\,\ldots\,\gamma(i_j))$. Conversely, given two permutations of the same type, pair their cycles of equal length and match their labels in cyclic order. These matches define a conjugating permutation $\gamma$.
 
-To count the class, line up the $N$ distinct particle labels. Cut the line into blocks in a prescribed order of lengths and join the ends of each block to form a cycle. A $j$-cycle can start at any of its $j$ labels, and the $m_j$ cycles of the same length can occur in any of $m_j!$ orders.
+Line up the $N$ distinct labels. Cut the line into blocks in a prescribed order of lengths, then join the ends of each block to form a cycle. In closing the ends we lose a piece of information. Where did the block begin? The three strings $123$, $231$, and $312$ all give the same cycle, $(123)=(231)=(312)$. A $j$-cycle has $j$ such spellings. We can also reorder the $m_j$ cycles of equal length in $m_j!$ ways without changing the permutation.
 
 Each permutation therefore appears $\prod_{j=1}^N j^{m_j}m_j!$ times among the $N!$ arrangements. This gives the standard formula for the size of a conjugacy class [[5, Proposition 1.3.2]](#ref-5),
 
@@ -358,11 +364,11 @@ $$
 
 Every $m_j$ is a nonnegative integer. For $N=3$, the only allowed types are $(3,0,0)$, $(1,1,0)$, and $(0,0,1)$. Their coefficients are $1/6$, $\eta/2$, and $1/3$, in agreement with [Eq. (13)](#equation-13). For $\eta=+1$, [Eq. (19)](#equation-19) agrees with the path integral result of Glaum, Kleinert, and Pelster [[6, Eq. (20)]](#ref-6).
 
-A single cycle of length $j$ contributes $\eta^{j-1}Z_1(j\beta)/j$. Each part of this expression has a distinct origin. The trace around the cycle gives $Z_1(j\beta)$, exchange symmetry supplies $\eta^{j-1}$, and the $j$ equivalent choices of starting point give $1/j$.
+So a single cycle contributes $\eta^{j-1}Z_1(j\beta)/j$. The trace gives $Z_1(j\beta)$ and exchange supplies the sign $\eta^{j-1}$. Keep the factor $1/j$ in mind. It is there because a cycle has no preferred starting point. It will disappear as soon as we ask how many particles occupy a level.
 
 ## 4. The Grand Partition Function from Exchange Cycles
 
-At fixed $N$, the numbers $m_j$ are constrained by $\sum_j jm_j=N$. In the grand canonical ensemble the particle number can fluctuate. Summing over $N$ frees the cycle counts to vary independently.
+For a gas of exactly three particles, choosing a two-cycle leaves room for just one fixed point. More generally, the counts $m_j$ have to fit together so that $\sum_j jm_j=N$. In the grand canonical ensemble we sum over $N$. Now we can choose the cycles freely and let them tell us how many particles we have.
 
 Let $\mu$ be the chemical potential. Following Wang’s Eq. (8.1.9), set $\alpha=-\mu/(kT)$ and define the fugacity $z=\mathrm{e}^{-\alpha}$. By Eq. (9.10.6) of the textbook [[4, p. 239]](#ref-4), the grand partition function is
 
@@ -396,7 +402,7 @@ $$
 \tag{21}
 $$
 
-Absolute convergence of the finitely many exponential series justifies the rearrangement. The factor $1/m_j!$ from counting cycles of equal length produces an exponential. Taking the logarithm leaves the contribution of a single cycle of each length.
+There are only $L$ exponential series here, each absolutely convergent, so the rearrangement is legitimate. The factorial $m_j!$ that we picked up by reordering equal-length cycles has done something useful. It turns the sum over any number of copies of a cycle into an exponential. Take the logarithm and we are left with one term for each possible length.
 
 Let $\varepsilon_{\min}$ be the lowest one-particle energy and $x_*=\mathrm{e}^{-\beta\varepsilon_{\min}}$. For level $l$ write $q_l=z\mathrm{e}^{-\beta\varepsilon_l}=\mathrm{e}^{-\beta(\varepsilon_l-\mu)}$. Its maximum over the levels is $\rho=zx_*$. First suppose $0<\rho<1$. Absolute convergence allows us to let $L\to\infty$ and use [Eq. (15)](#equation-15) to exchange the sums over cycle lengths and levels, as shown in [Appendix A](#appendix-a). We obtain
 
@@ -412,7 +418,7 @@ $$
 \tag{22}
 $$
 
-The first line agrees with the expansion of Schmidt and Schnack [[7, Eq. (6)]](#ref-7).
+The first line agrees with the expansion of Schmidt and Schnack [[7, Eq. (6)]](#ref-7). I like the last line for the two ways it can be read. Follow the powers of $q_l$ and you see the cycles in order of length. Step back and the whole inner sum is the Taylor series of a logarithm.
 
 For $0\le q<1$, the geometric series converges uniformly over the interval of integration $0\le u\le q$. Termwise integration gives
 
@@ -439,7 +445,9 @@ $$
 \tag{23}
 $$
 
-These products agree with Wang’s Eqs. (8.1.2) and (8.1.12) [[4, pp. 187–188]](#ref-4). Split the contribution of level $\varepsilon_l$ into $\omega_l$ identical factors. For each one-particle state the bosonic factor is $(1-q_l)^{-1}=1+q_l+q_l^2+\cdots$, and the fermionic factor is $1+q_l$. The power $n$ of $q_l$ counts the particles in that state. The absence of every term with $n\ge2$ in the fermionic factor is the imprint of [Eq. (8)](#equation-8) on the grand partition function.
+These products agree with Wang’s Eqs. (8.1.2) and (8.1.12) [[4, pp. 187–188]](#ref-4). We can now fill in the list of occupations we left blank in the introduction. Split the factor for level $\varepsilon_l$ into $\omega_l$ identical factors, one per state. The exponent of $q_l$ counts the particles in that state.
+
+For bosons the factor is $(1-q_l)^{-1}=1+q_l+q_l^2+\cdots$. Every occupation occurs. For fermions it is just $1+q_l$. The missing $q_l^2$ is the cancellation we saw in [Eq. (11)](#equation-11). The exclusion proved in [Eq. (8)](#equation-8) rules out every higher power as well.
 
 For a Bose gas we must have $\mu<\varepsilon_{\min}$. Otherwise the configurations with all particles in a single ground state already give the divergent sum $\sum_{N\ge0}\rho^N$. A Fermi gas has no such restriction. [Appendix B](#appendix-b) shows that the fermionic product in [Eq. (23)](#equation-23) still equals the grand partition function in [Eq. (20)](#equation-20) when $\rho\ge1$.
 
@@ -447,7 +455,9 @@ For a Bose gas we must have $\mu<\varepsilon_{\min}$. Otherwise the configuratio
 
 ### 5.1. Shifting a level and measuring the change in the grand potential
 
-Raise the energy $\varepsilon_l$ by $\Delta$. A microstate gains an energy $\Delta$ for each particle it has at that level. The one-particle projector onto the level and the corresponding $N$-particle number operator are
+How can we count the particles at a level without looking at them one by one? Imagine raising the level by a small energy $\Delta$. If it is empty, the energy of the gas stays put. If there are three particles there, the energy rises by $3\Delta$. The slope gives us the occupation.
+
+The one-particle projector onto the level and the corresponding $N$-particle number operator are
 
 $$
 \hat\Pi_l=\sum_{s\in\mathcal S_l}|s\rangle\langle s|,\qquad
@@ -467,7 +477,7 @@ $$
 
 For one particle the projectors satisfy $\hat\Pi_l\hat\Pi_r=\delta_{lr}\hat\Pi_l$. Projectors acting on different particles commute. Moreover, $\hat U_\pi\hat a_l^{(N)}\hat U_\pi^\dagger=\sum_i\hat\Pi_l^{(\pi(i))}=\hat a_l^{(N)}$. Thus the number operators commute with one another and preserve the physical state space. We can choose the vectors $|u_b\rangle$ in $\mathcal H_{\eta,N}$ to be simultaneous eigenstates of these operators. Denote their occupation numbers by $a_{l,Nb}$. Their energies are $E_{Nb}=\sum_l\varepsilon_l a_{l,Nb}$.
 
-Now shift $\varepsilon_l$ by $\Delta$ while keeping all other energies, all eigenstates, and all degeneracies fixed. Then
+In this thought experiment we move $\varepsilon_l$ by $\Delta$ and hold every other energy, all eigenstates, and all degeneracies fixed. Then
 
 $$
 \begin{aligned}
@@ -500,14 +510,14 @@ The definition of $J$ follows Wang’s Eq. (8.1.14). [Equation (26)](#equation-2
 
 ### 5.2. How the two signs arise
 
-When $0<\rho<1$, [Eq. (22)](#equation-22) lets us follow the response of one cycle at a time. The one-particle Boltzmann operator $\hat A=\sum_r\mathrm{e}^{-\beta\varepsilon_r}\hat\Pi_r$ satisfies
+The product formula would give us the answer in a line. I want to linger over the cycle expansion, because here we can still see where the signs come from. For $0<\rho<1$, take [Eq. (22)](#equation-22) one cycle at a time. The one-particle Boltzmann operator $\hat A=\sum_r\mathrm{e}^{-\beta\varepsilon_r}\hat\Pi_r$ satisfies
 
 $$
 -\frac{1}{\beta}\frac{\partial\hat A}{\partial\varepsilon_l}
    =\mathrm{e}^{-\beta\varepsilon_l}\hat\Pi_l=\hat\Pi_l\hat A .
 $$
 
-Differentiation therefore inserts the level projector $\hat\Pi_l$ at one position in the cycle. Applying the product rule to the trace in [Eq. (15)](#equation-15) gives
+Differentiating a factor of $\hat A$ inserts the level projector $\hat\Pi_l$ and multiplies the term by $-\beta$. Applying the product rule to [Eq. (15)](#equation-15) gives
 
 $$
 \begin{aligned}
@@ -521,7 +531,9 @@ $$
 \tag{27}
 $$
 
-Since $\hat\Pi_l$ commutes with $\hat A$, all $j$ positions give the same trace. Recall why we divided by $j$ in [Eq. (19)](#equation-19). A cycle has $j$ equivalent starting points. When we calculate the mean occupation, we can insert the projector at any one of those $j$ positions. The resulting factor of $j$ cancels the $1/j$ from counting the cycle.
+Think back to the three ways of writing $(123)$. With no mark on the cycle, we had to divide by three. Now the derivative has marked one of the three positions, and it can do so in three ways.
+
+For a cycle of length $j$, all $j$ choices give the same trace because $\hat\Pi_l$ commutes with $\hat A$. That factor of $j$ cancels the $1/j$ in [Eq. (19)](#equation-19).
 
 Putting [Eq. (22)](#equation-22) into [Eq. (26)](#equation-26) and using [Eq. (27)](#equation-27) gives
 
@@ -536,7 +548,7 @@ $$
 \tag{28}
 $$
 
-The power of $q_l$ in [Eq. (28)](#equation-28) records the cycle length. Exchange symmetry fixes its sign. Setting $\eta=+1$ and $\eta=-1$ in turn yields
+In [Eq. (28)](#equation-28) we can still read the cycle length from the power of $q_l$. Writing out the first few terms for $\eta=+1$ and $\eta=-1$ gives
 
 $$
 \begin{aligned}
@@ -550,9 +562,11 @@ $$
 \tag{29}
 $$
 
-For fermions, the even-length cycles enter with a minus sign. The common ratio of the geometric series is then $-q_l$, which puts a plus sign in the denominator.
+There is the plus sign. The even-length cycles enter with a minus sign for fermions, so the common ratio of the geometric series is $-q_l$. Subtract that ratio from one and the denominator becomes $1-(-q_l)=1+q_l$.
 
-The convergence restriction matters. If $\mu=\varepsilon_{\min}$ in a Fermi gas, the series for the lowest level in [Eq. (29)](#equation-29) becomes $1-1+1-\cdots$ and does not converge. To cover every allowed chemical potential, differentiate the product in [Eq. (23)](#equation-23) directly. Only the factor $\Xi_{\eta,l}=(1-\eta q_l)^{-\eta\omega_l}$ depends on $\varepsilon_l$. Since $\partial q_l/\partial\varepsilon_l=-\beta q_l$, we find
+There is a catch. Set $\mu=\varepsilon_{\min}$ for a Fermi gas. The series for a ground state in [Eq. (29)](#equation-29) reads $1-1+1-\cdots$. It does not converge, even though the mean occupation is perfectly well defined.
+
+To cover every allowed chemical potential, return to the product in [Eq. (23)](#equation-23). Only the factor $\Xi_{\eta,l}=(1-\eta q_l)^{-\eta\omega_l}$ depends on $\varepsilon_l$. Since $\partial q_l/\partial\varepsilon_l=-\beta q_l$, direct differentiation gives
 
 $$
 \begin{aligned}
@@ -585,7 +599,7 @@ $$
 \tag{31}
 $$
 
-Every state at the same level has the same mean occupation. Substituting $\alpha=-\beta\mu$ gives the two distributions,
+Every state at the same level has the same mean occupation. With $\alpha=-\beta\mu$, we finally have
 
 $$
 \begin{aligned}
@@ -598,9 +612,9 @@ f_s&=\frac{1}{\mathrm{e}^{\alpha+\beta\varepsilon_s}-\eta}\\
 \tag{32}
 $$
 
-[Equation (30)](#equation-30) reproduces Wang’s Eqs. (9.12.20) and (9.12.22) [[4, p. 245]](#ref-4). [Equation (32)](#equation-32) has the same form as his Eq. (6.7.10), but the statistical interpretation deserves care. In Section 6.7, Wang obtains $a_l^\star/\omega_l$ from the most probable distribution. Here $f_s$ is the grand canonical mean occupation of a single state. The derivation requires no assumption that $a_l$ or $\omega_l$ is large, and it remains valid for a finite system.
+[Equation (30)](#equation-30) reproduces Wang’s Eqs. (9.12.20) and (9.12.22) [[4, p. 245]](#ref-4). Compare [Eq. (32)](#equation-32) with his Eq. (6.7.10). The algebra looks the same. The difference is in the star we paused over in the introduction. There, $a_l^\star/\omega_l$ came from the most probable distribution. Here, $f_s$ is the grand canonical mean for one state. Neither $a_l$ nor $\omega_l$ has to be large. The answer holds even for a finite system.
 
-Consider a fermionic state with $\varepsilon_s=\mu$. In [Eq. (23)](#equation-23), its empty and occupied configurations have equal weight. Every measurement gives either zero or one particle. The mean is exactly one half.
+Take the fermionic state at $\varepsilon_s=\mu$ where the series failed us. Its empty and occupied configurations have equal weight in [Eq. (23)](#equation-23). A measurement gives zero or one particle, each with probability one half. That is the whole meaning of $f_s=1/2$.
 
 ## 6. The Classical Limit
 
@@ -610,7 +624,7 @@ $$
 f_s=\frac{q_l}{1-\eta q_l}=q_l+\eta q_l^2+O(q_l^3).
 $$
 
-The leading term comes from a cycle of length one. Exchanging two particles gives the first correction. At the same $T$ and $\mu$, the bosonic mean lies above the Boltzmann value and the fermionic mean lies below it.
+At first order the two gases are indistinguishable. A one-cycle leaves its particle where it is, so it never tests the exchange symmetry. The first correction comes from swapping a pair. At the same $T$ and $\mu$, that swap raises the bosonic mean above the Boltzmann value and lowers the fermionic mean below it.
 
 This approximation can hold in the high-energy tail alone. For it to hold at every level, we need $\rho=\mathrm{e}^{-\beta(\varepsilon_{\min}-\mu)}\ll1$. With the ground-state energy set to zero, this is equivalent to $\mathrm{e}^{\alpha}\gg1$. The identity $f_s-q_l=\eta q_l f_s$ gives the Boltzmann distribution of Wang’s Eqs. (6.8.1) and (6.8.5) [[4, pp. 154–155]](#ref-4) together with a bound on the relative error,
 
@@ -638,11 +652,11 @@ The numerator and denominator of the correction factor each differ from one by a
 
 ## 7. Conclusion
 
-Symmetrization allows any number of bosons to share a state. Antisymmetrization annihilates every product state with a repeated state label. For an ideal gas, the absence of interactions lets the trace of each permutation factor into one-particle traces, one for each cycle.
+We began with two particles in the same state. Exchanging them left the ket on the page unchanged. For fermions the amplitude had to vanish. For bosons it could be finite. In an ideal gas we can follow that small calculation through an arbitrary number of particles, because the trace of a permutation factors over its cycles.
 
-The same integer $j$ enters the argument twice. When we count a cycle of length $j$, its $j$ possible starting points describe the same permutation. When we calculate a mean occupation, each of those positions can carry the level projector. The $j$ insertions cancel the counting factor $1/j$. What remains, wherever the cycle expansion converges, is a geometric series for the mean occupation.
+What I like best about the derivation is the fate of the starting point. In counting permutations we went to some trouble to forget where each cycle began. In measuring an occupation we marked a place on that same cycle. The two operations cancel each other’s factors of $j$, leaving a geometric series wherever the expansion converges.
 
-Only the even-length cycles change sign between the two gases. Their contribution explains the $-1$ in the Bose–Einstein denominator and the $+1$ in the Fermi–Dirac denominator. In the nondegenerate limit, one-cycles dominate and both distributions tend to the Boltzmann distribution.
+The minus sign we set out to follow is still there, on every even-length cycle. It makes the fermionic series alternate and gives us the $+1$ in the Fermi–Dirac denominator. The bosonic terms all add, giving the $-1$ in the Bose–Einstein denominator. In the dilute limit both series begin and nearly end with the same Boltzmann term. A cycle of length one has no exchange to record.
 
 ## Acknowledgments
 

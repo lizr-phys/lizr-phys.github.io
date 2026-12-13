@@ -20,7 +20,8 @@
 
 .plan-table thead th {
   position: sticky;
-  top: var(--bar-height);
+  /* Overlap the top bar's border so fractional zoom cannot leave a gap. */
+  top: calc(var(--bar-height) - 1px);
   z-index: 1;
   background: var(--page-bg);
   border-bottom-color: var(--divider);

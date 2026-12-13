@@ -4,25 +4,25 @@
 
 ## 1. Introduction
 
-Quantum mechanics is often introduced through a collection of strange phenomena: wave–particle duality, tunneling, uncertainty, and the probabilistic nature of measurement. These phenomena are fascinating, but I think the real beauty of quantum mechanics lies in the remarkably compact mathematical structure that connects them.
+Quantum mechanics is often introduced through a collection of strange phenomena, from wave–particle duality and tunneling to the probabilistic nature of measurement. These phenomena are fascinating, but I think the real beauty of quantum mechanics lies in the remarkably compact mathematical structure that connects them.
 
-At its heart, quantum mechanics describes physical states using vectors in a complex Hilbert space, observables using operators, and time evolution through the Hamiltonian. Once these ideas are established, much of what we encounter in more advanced quantum mechanics—spin, symmetry, entanglement, scattering, and relativistic wave equations—can be understood as developments of the same framework.
+At its heart, quantum mechanics describes pure states by vectors in a complex Hilbert space, observables by operators, and time evolution through the Hamiltonian. Much of what we encounter later on, including spin, symmetry, entanglement, scattering, and relativistic wave equations, grows out of this framework.
 
-In this article, I'd like to trace that connection, beginning with the familiar wavefunction and gradually moving toward the more abstract language of modern quantum mechanics.
+I’d like to trace that connection, beginning with the familiar wavefunction. Along the way, we’ll meet a simple question. If the probabilities of all the possible energy outcomes stay the same, how can we tell that a state is evolving?
 
 ## 2. Quantum States and Observables
 
-In classical mechanics, the state of a particle can be specified by its position and momentum, $(x,p)$. Its subsequent motion is determined by Hamilton's equations.
+In classical mechanics, the state of a particle moving in one dimension can be specified by its position and momentum, $(x,p)$. Hamilton’s equations determine its subsequent motion.
 
-Quantum mechanics takes a different starting point. A pure state is represented by a normalized vector $|\psi\rangle$ in a complex Hilbert space $\mathcal H$:
+Quantum mechanics takes a different starting point. We represent a pure state by a normalized vector $|\psi\rangle$ in a complex Hilbert space $\mathcal H$, with
 
 $$
 \langle\psi|\psi\rangle=1.
 $$
 
-Strictly speaking, vectors differing only by a global phase represent the same physical pure state.
+Multiplying the entire vector by a phase $e^{i\alpha}$ leaves the physical state unchanged. A pure state thus corresponds to a ray in Hilbert space.
 
-The familiar position-space wavefunction is simply one representation of this abstract state:
+The familiar position-space wavefunction is one representation of this abstract state. Its value at $x$ is the amplitude
 
 $$
 \psi(x)=\langle x|\psi\rangle.
@@ -34,7 +34,7 @@ $$
 P(a\leq x\leq b)=\int_a^b|\psi(x)|^2\,dx.
 $$
 
-The wavefunction itself is a probability amplitude, not a probability distribution. Its complex phase can affect interference, even though only its squared magnitude enters the position probability density.
+The wavefunction is a probability amplitude. Its squared magnitude gives the position probability density. A global phase drops out of this density, but when two amplitudes add, their *relative* phase determines how they interfere.
 
 Physical observables are represented by self-adjoint operators. For an observable $\hat A$ with a discrete spectrum, we may write its spectral decomposition as
 
@@ -48,36 +48,36 @@ $$
 p(a_n)=\langle\psi|P_n|\psi\rangle.
 $$
 
-The expectation value is therefore
+The expectation value is the weighted average $\sum_n a_n p(a_n)$. By the spectral decomposition,
 
 $$
 \langle A\rangle=\langle\psi|\hat A|\psi\rangle.
 $$
 
-Unlike classical observables, quantum operators need not commute. For position and momentum,
+The order in which two operators act can matter. For position and momentum,
 
 $$
 [\hat x,\hat p]=i\hbar.
 $$
 
-More generally, the Robertson uncertainty relation states that
+Let $\Delta A$ and $\Delta B$ be the standard deviations in the same state. When both operator products are defined on that state, the Robertson uncertainty relation gives
 
 $$
 \Delta A\,\Delta B\geq
 \frac12\left|\langle[\hat A,\hat B]\rangle\right|,
 $$
 
-which gives
+which for position and momentum becomes
 
 $$
 \Delta x\,\Delta p\geq\frac{\hbar}{2}.
 $$
 
-The uncertainty principle is not merely a statement about imperfect measuring instruments. It expresses a constraint on the statistical distributions associated with quantum states, arising directly from the operator structure of the theory.
+The uncertainty principle constrains the distributions associated with a quantum state. Even with ideal instruments, measuring position on one set of identically prepared systems and momentum on another would give spreads subject to this bound.
 
 ## 3. Dynamics: How Quantum States Evolve
 
-The Schrödinger equation determines how a quantum state evolves with time:
+A closed quantum system evolves according to the Schrödinger equation
 
 $$
 i\hbar\frac{d}{dt}|\psi(t)\rangle
@@ -90,40 +90,40 @@ $$
 |\psi(t)\rangle=e^{-i\hat Ht/\hbar}|\psi(0)\rangle.
 $$
 
-The evolution operator is unitary, ensuring that the norm of the state—and therefore total probability—is preserved.
+The evolution operator is unitary, so the norm of the state and hence the total probability are preserved.
 
-For a nonrelativistic, spinless particle in a scalar potential $V(\mathbf r,t)$, the position-space equation becomes
+For a nonrelativistic, spinless particle of mass $m$ in a scalar potential $V(\mathbf r,t)$, write $\psi=\psi(\mathbf r,t)$. The position-space equation becomes
 
 $$
-i\hbar\frac{\partial\psi(\mathbf r,t)}{\partial t}
+i\hbar\frac{\partial\psi}{\partial t}
 =
 \left[
 -\frac{\hbar^2}{2m}\nabla^2+V(\mathbf r,t)
-\right]\psi(\mathbf r,t).
+\right]\psi.
 $$
 
-For a time-independent Hamiltonian with energy eigenstates $|n\rangle$,
+Suppose the time-independent Hamiltonian has a complete orthonormal basis of energy eigenstates $|n\rangle$. If
 
 $$
 \hat H|n\rangle=E_n|n\rangle,
 $$
 
-a superposition of these states evolves as
+then a superposition with initial amplitudes $c_n=\langle n|\psi(0)\rangle$ evolves as
 
 $$
 |\psi(t)\rangle
 =\sum_n c_ne^{-iE_nt/\hbar}|n\rangle.
 $$
 
-Different energy components acquire different phases, and these *relative phases* are essential to quantum interference.
+Different energy components acquire different phases. Each probability $|c_n|^2$ stays fixed, but the *relative phases* are essential to quantum interference.
 
-To see this explicitly, consider a two-level system with
+Consider a two-level system with orthonormal states $|0\rangle$ and $|1\rangle$ of energies $0$ and $\hbar\omega$, respectively, with $\omega>0$. Take the Hamiltonian
 
 $$
 \hat H=\hbar\omega|1\rangle\langle1|,
 $$
 
-initially prepared in
+and prepare the state
 
 $$
 |\psi(0)\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2}.
@@ -136,23 +136,23 @@ $$
 =\frac{|0\rangle+e^{-i\omega t}|1\rangle}{\sqrt2}.
 $$
 
-Although the probabilities of obtaining $|0\rangle$ or $|1\rangle$ remain unchanged, the expectation value of $\sigma_x$ oscillates:
+An energy measurement gives either outcome with probability $1/2$ at all times. The Pauli operator $\sigma_x$ exchanges $|0\rangle$ and $|1\rangle$. Its expectation value oscillates as
 
 $$
 \langle\sigma_x\rangle=\cos(\omega t).
 $$
 
-The relative phase, invisible when measuring in the $\{|0\rangle,|1\rangle\}$ basis, becomes observable in another basis. Quantum states contain more information than ordinary probability distributions over a fixed set of outcomes.
+At $t=0$ a measurement of $\sigma_x$ gives $+1$ with certainty. Half a period later, at $t=\pi/\omega$, it gives $-1$ with certainty. The state has evolved into one orthogonal to the initial state, though the energy probabilities have never changed.
 
 ### Three pictures of quantum dynamics
 
-In the two-level example, we followed the changing state while keeping the measured operator fixed. But we could just as well have described the same oscillation through a time-dependent operator. This leads to three equivalent pictures of quantum dynamics.
+In the two-level example, we followed the changing state while keeping the measured operator fixed. We could just as well have described the same oscillation through a time-dependent operator.
 
 So far, we have been working in the *Schrödinger picture*, where states evolve with time while operators representing observables remain fixed unless they have explicit time dependence.
 
 Since physical predictions are obtained from expectation values, we can redistribute the time dependence between states and operators without changing the physics.
 
-In the *Heisenberg picture*, states are fixed and operators evolve instead. With the time-evolution operator $U(t,t_0)$, we define
+In the *Heisenberg picture*, the state is fixed at its initial value. For an observable with no explicit time dependence in the Schrödinger picture, the evolution operator $U(t,t_0)$ gives
 
 $$
 |\psi_H\rangle=|\psi_S(t_0)\rangle,
@@ -163,16 +163,16 @@ $$
 =U^\dagger(t,t_0)\hat A_S U(t,t_0).
 $$
 
-For an operator with no explicit time dependence, its evolution satisfies
+With $\hat H_H(t)=U^\dagger(t,t_0)\hat H_S(t)U(t,t_0)$, the Heisenberg equation of motion is
 
 $$
 \frac{d\hat A_H}{dt}
 =\frac{i}{\hbar}[\hat H_H,\hat A_H].
 $$
 
-This equation resembles Hamilton's equations in classical mechanics, with commutators taking a role analogous to Poisson brackets. The connection gives us another way to think about how classical and quantum dynamics are related.
+This equation resembles Hamilton’s equations in classical mechanics, with commutators taking a role analogous to Poisson brackets. For our two-level system, the off-diagonal entries of $\sigma_x$ now acquire opposite phases, $e^{-i\omega t}$ and $e^{i\omega t}$. Their average in the initial superposition gives the same cosine.
 
-The two pictures necessarily agree on observable predictions:
+More generally, the two pictures agree on observable predictions because
 
 $$
 \langle\psi_S(t)|\hat A_S|\psi_S(t)\rangle
@@ -225,7 +225,7 @@ The three pictures describe the same physics, but each makes different aspects o
 
 ### A useful example: the harmonic oscillator
 
-The harmonic oscillator is one of the most important exactly solvable systems in quantum mechanics:
+The harmonic oscillator is one of the most important exactly solvable systems in quantum mechanics. Its Hamiltonian is
 
 $$
 \hat H=\frac{\hat p^2}{2m}+\frac12m\omega^2\hat x^2.
@@ -254,22 +254,22 @@ $$
 \left(\hat a^\dagger\hat a+\frac12\right).
 $$
 
-From these relations and the existence of a lowest-energy state, the energy spectrum follows:
+The commutator $[\hat H,\hat a^\dagger]=\hbar\omega\hat a^\dagger$ tells us that $\hat a^\dagger$ raises the energy by $\hbar\omega$. The operator $\hat a$ lowers it by the same amount or annihilates the state. Hence $\hat a|0\rangle=0$ for the lowest-energy state. Starting at $\hbar\omega/2$ and applying $\hat a^\dagger$ repeatedly gives
 
 $$
 E_n=\hbar\omega\left(n+\frac12\right),
-\qquad n=0,1,2,\ldots
+\quad n=0,1,2,\ldots
 $$
 
 We have obtained the spectrum without explicitly solving the Schrödinger differential equation. The commutation relations, together with the structure of the state space, already determine the allowed energies.
 
-This algebraic perspective becomes increasingly useful in advanced quantum mechanics.
+We will meet the same ladder construction again for angular momentum, with one important difference. That ladder has a top as well as a bottom.
 
 ## 4. Symmetry, Rotations, and Angular Momentum
 
-Symmetry provides a powerful way to understand the structure of quantum mechanics, particularly its connection to conservation laws.
+The Heisenberg equation also gives us a direct link between symmetry and conservation laws.
 
-In quantum mechanics, continuous symmetries are represented by unitary transformations. A one-parameter transformation generated by a self-adjoint operator $\hat G$ can be written as
+Consider a continuous symmetry such as rotation about a fixed axis. A strongly continuous one-parameter group of unitary transformations has a self-adjoint generator $\hat G$ and can be written as
 
 $$
 U(\theta)=e^{-i\theta\hat G/\hbar}.
@@ -288,13 +288,13 @@ $$
 =\frac{i}{\hbar}\langle[\hat H,\hat G]\rangle=0.
 $$
 
-Thus, $\hat G$ represents a conserved quantity.
+Thus $\hat G$ represents a conserved quantity. Invariance under translations gives conservation of linear momentum. Invariance under rotations about a fixed axis gives conservation of the component of angular momentum along that axis.
 
 ### From angular momentum to the rotation group
 
 Rotations in three-dimensional space form the group $SO(3)$. In quantum mechanics, rotations act on state vectors through unitary operators, and their infinitesimal generators are the components of angular momentum.
 
-For a rotation by an angle $\theta$ about an axis $\mathbf n$, we write
+For a rotation by an angle $\theta$ about the axis specified by a unit vector $\mathbf n$, we write
 
 $$
 U(R)=\exp\left(
@@ -309,7 +309,7 @@ $$
 =i\hbar\epsilon_{ijk}\hat J_k.
 $$
 
-These relations encode the local structure of the rotation group. In particular, rotations about different axes generally do not commute.
+Here $\epsilon_{ijk}$ is the Levi-Civita symbol, and we sum over $k$. These relations encode the local structure of the rotation group. In particular, rotations about different axes generally do not commute.
 
 Defining the ladder operators
 
@@ -323,13 +323,15 @@ $$
 [\hat J_z,\hat J_\pm]=\pm\hbar\hat J_\pm,
 $$
 
-and
+and, with the usual choice of phases for the simultaneous eigenstates of $\hat J^2$ and $\hat J_z$,
 
 $$
-\hat J_\pm|j,m\rangle
+\begin{gathered}
+\hat J_\pm|j,m\rangle\\
 =
 \hbar\sqrt{(j\mp m)(j\pm m+1)}
 \,|j,m\pm1\rangle.
+\end{gathered}
 $$
 
 Together with
@@ -343,15 +345,17 @@ $$
 \hat J_z|j,m\rangle=\hbar m|j,m\rangle,
 $$
 
-these relations determine the allowed angular momentum quantum numbers:
+these relations determine the allowed angular momentum quantum numbers. The ladder stops at $m=\pm j$, where the corresponding coefficients vanish. The number of unit steps between the two ends is $2j$, a nonnegative integer. Thus
 
 $$
+\begin{gathered}
 j=0,\frac12,1,\frac32,\ldots,
-\qquad
+\\
 m=-j,-j+1,\ldots,j.
+\end{gathered}
 $$
 
-There is a subtlety here. Although ordinary spatial rotations form $SO(3)$, quantum spinors are naturally described by representations of $SU(2)$, the double cover of $SO(3)$. The two groups have the same Lie algebra, but different global structures. Half-integer spin representations are ordinary representations of $SU(2)$, while corresponding to projective representations of $SO(3)$.
+There is a subtlety here. Although ordinary spatial rotations form $SO(3)$, quantum spinors are naturally described by representations of $SU(2)$, the double cover of $SO(3)$. The two groups have the same Lie algebra but different global structures. Half-integer spins give ordinary representations of $SU(2)$ and projective representations of $SO(3)$.
 
 For a spin-$\frac12$ particle,
 
@@ -373,9 +377,9 @@ U_z(2\pi)=-I,
 U_z(4\pi)=I.
 $$
 
-A spinor changes sign under a full $2\pi$ rotation, even though the corresponding spatial rotation is the identity. The sign alone does not change the physical state ray, but the distinction can matter in interference experiments.
+A spinor changes sign under a full $2\pi$ rotation, even though the corresponding spatial rotation is the identity. The sign alone leaves the state ray unchanged. Rotate the spin in just one arm of an interferometer, however, and this same sign becomes a relative phase of $\pi$ that shifts the fringes.
 
-Unlike orbital angular momentum, spin cannot be understood simply as a particle physically rotating about its own axis. Yet both orbital and spin angular momentum obey the same algebra, and their combination gives the total angular momentum,
+Spin is intrinsic angular momentum. The picture of a particle physically rotating about its own axis misses the behavior we have just seen. Yet orbital and spin angular momentum obey the same algebra, and their sum gives the total angular momentum,
 
 $$
 \hat{\mathbf J}
@@ -386,7 +390,7 @@ Representation theory allows us to study these structures without beginning with
 
 ## 5. Composite Systems, Entanglement, and Identical Particles
 
-When two quantum systems are combined, their joint state space is not a direct sum, but a tensor product:
+When we combine two distinguishable systems $A$ and $B$, their joint state space is the tensor product
 
 $$
 \mathcal H_{AB}=\mathcal H_A\otimes\mathcal H_B.
@@ -408,7 +412,7 @@ $$
 =\frac{|01\rangle+|10\rangle}{\sqrt2}.
 $$
 
-This state is entangled. Although the total system is in a pure state, the reduced state of either subsystem is mixed:
+This state is entangled. Although the joint state is pure, the state accessible to either subsystem alone is mixed. Tracing over $B$ gives
 
 $$
 \rho_A
@@ -417,15 +421,17 @@ $$
 =\frac{I}{2}.
 $$
 
-This motivates the density operator formalism, in which a general quantum state is represented by
+This motivates the density operator formalism. For an ensemble of normalized states $|\psi_i\rangle$ with probabilities $p_i\geq0$ and $\sum_i p_i=1$, we have
 
 $$
 \rho=\sum_i p_i|\psi_i\rangle\langle\psi_i|,
-\qquad
+\quad
 \langle A\rangle=\operatorname{Tr}(\rho\hat A).
 $$
 
-The same language is essential for quantum information, statistical ensembles, and open quantum systems.
+Compare this Bell state with an equal mixture of $|01\rangle$ and $|10\rangle$. Both give $I/2$ for each subsystem. Both give opposite outcomes when we measure the two qubits in the original basis.
+
+Now measure $\sigma_x$ on both qubits. Since $\sigma_x\otimes\sigma_x$ exchanges the two terms of $|\Psi^+\rangle$, the Bell state has eigenvalue $+1$ and the two outcomes always agree. In the mixture they agree only half the time. The coherence between the two terms shows up in their correlations.
 
 Another important development concerns identical particles. For the familiar cases of bosons and fermions in three spatial dimensions, the total multiparticle wavefunction obeys
 
@@ -437,13 +443,13 @@ $$
 \end{cases}
 $$
 
-Here, the exchange includes all relevant single-particle degrees of freedom, including spin. For fermions, antisymmetry implies the Pauli exclusion principle: two identical fermions cannot occupy the same single-particle state.
+The exchange acts on all single-particle degrees of freedom, including spin. For fermions, antisymmetry implies the Pauli exclusion principle. Two electrons may share a spatial orbital if their spins are opposite. They cannot occupy the same complete one-particle state.
 
-These ideas connect quantum mechanics to atomic structure, condensed matter physics, and eventually quantum field theory.
+These ideas connect quantum mechanics to atomic structure, condensed matter physics, and quantum statistics. I explore the last connection in [a derivation of the Bose–Einstein and Fermi–Dirac distributions](../bose-einstein-and-fermi-dirac-distributions/#transpositions-and-three-cycles).
 
 ## 6. Beyond Exact Solutions
 
-Most interesting quantum systems cannot be solved exactly. Advanced quantum mechanics therefore develops systematic approximation methods.
+Most interesting quantum systems cannot be solved exactly. Even a small change in the oscillator potential leads us to ask how much of the solution we can keep.
 
 ### Perturbation theory
 
@@ -455,40 +461,40 @@ $$
 
 where $\lambda$ is a small parameter and the spectrum of $\hat H_0$ is known.
 
-For a nondegenerate energy level, the first-order energy correction is
+For an isolated, nondegenerate level with normalized eigenstate $|n^{(0)}\rangle$, write $V_{nn}=\langle n^{(0)}|\hat V|n^{(0)}\rangle$. The energy through first order is
 
 $$
 E_n(\lambda)
 =
 E_n^{(0)}
-+\lambda\langle n^{(0)}|\hat V|n^{(0)}\rangle
++\lambda V_{nn}
 +O(\lambda^2).
 $$
 
-The first-order shift is determined by the expectation value of the perturbation in the unperturbed state.
+The first-order shift is determined by the expectation value of the perturbation in the unperturbed state. For example, adding $\lambda\hat x^4$ to the oscillator raises its ground-state energy to first order for $\lambda>0$, since $\langle\hat x^4\rangle>0$ even though $\langle\hat x\rangle=0$.
 
-For degenerate levels, however, we must first diagonalize the perturbation within the degenerate subspace. The original unperturbed basis is not necessarily the one that correctly describes how the degeneracy is lifted.
+For a degenerate level, we first diagonalize the perturbation within the degenerate subspace. Its eigenvalues there give the first-order corrections. If some coincide, the corresponding degeneracy survives to this order.
 
-Perturbation theory provides a practical bridge between simple exactly solvable models and realistic physical systems.
+Perturbation theory lets us extract this information without first solving for the perturbed wavefunctions.
 
 ### Scattering theory
 
-Another central topic is scattering, where we want to determine how particles interact and emerge from a collision.
+Imagine a beam incident along the positive $z$-axis. A detector far from the target records particles over a small solid angle $d\Omega$.
 
-For a sufficiently short-range potential, the asymptotic wavefunction of a nonrelativistic particle may be written as
+For elastic scattering by a sufficiently short-range potential, the asymptotic wavefunction of a nonrelativistic particle takes the form
 
 $$
 \psi(\mathbf r)\sim
 e^{ikz}+f(\theta,\phi)\frac{e^{ikr}}{r}.
 $$
 
-Here, $f(\theta,\phi)$ is the scattering amplitude. For elastic scattering, with the usual normalization,
+The incident plane wave and the outgoing spherical wave have the same wavenumber $k$. Here $f(\theta,\phi)$ is the scattering amplitude. With this normalization, the differential cross section is
 
 $$
 \frac{d\sigma}{d\Omega}=|f(\theta,\phi)|^2.
 $$
 
-In the first Born approximation,
+In the first Born approximation, we replace the wavefunction inside the scattering integral by the incident plane wave. When the potential distorts the wave only weakly in the interaction region, this gives
 
 $$
 f_{\mathrm B}(\mathbf q)
@@ -497,34 +503,36 @@ f_{\mathrm B}(\mathbf q)
 e^{-i\mathbf q\cdot\mathbf r}V(\mathbf r),
 $$
 
-where $\mathbf q=\mathbf k_f-\mathbf k_i$ is the change in wavevector.
+where $\mathbf q=\mathbf k_f-\mathbf k_i$ is the change in wavevector and $\hbar\mathbf q$ is the change in the particle’s momentum.
 
-The scattering amplitude is therefore related to the Fourier transform of the interaction potential. Under the conditions where the Born approximation is valid, measured angular distributions can provide information about the spatial structure of the interaction.
+The scattering amplitude is therefore proportional to the Fourier transform of the potential. At a fixed incident energy, varying the scattering angle changes $|\mathbf q|=2k\sin(\theta/2)$. Large momentum transfers probe shorter length scales.
 
-This relationship is one reason scattering experiments have become such powerful tools for investigating matter.
+The angular distribution alone gives us $|f|^2$ and leaves the phase of $f$ undetermined. Once again, the distinction between an amplitude and a probability matters.
 
 ## 7. Where Does Quantum Mechanics Lead?
 
-The development from introductory to advanced quantum mechanics is not simply a progression toward harder calculations.
+The development from introductory to advanced quantum mechanics involves a shift in perspective.
 
-It is a shift in perspective.
+For the oscillator we asked which energies were allowed. For angular momentum we asked how a state transforms under rotations. Both times a commutator told us how to take one step, and the ends of a ladder told us how far we could go.
 
-At first, we learn to solve the Schrödinger equation for particles in potentials. Later, we recognize that wavefunctions are representations of abstract states, angular momentum reflects the structure of rotational symmetry, and entanglement follows from the tensor-product structure of composite systems.
+At first, we learn to solve the Schrödinger equation for particles in potentials. Later, we recognize that wavefunctions are representations of abstract states, angular momentum reflects rotational symmetry, and the tensor product allows composite systems to be entangled.
 
-The same foundations also lead us toward relativistic quantum mechanics. For example, the free-particle Dirac equation can be written in Hamiltonian form as
+The same foundations also lead us toward relativistic quantum mechanics. In the free-particle Dirac equation, $\psi=\psi(\mathbf r,t)$ is a four-component spinor. In Hamiltonian form the equation reads
 
 $$
-i\hbar\frac{\partial\psi(\mathbf r,t)}{\partial t}
+\begin{gathered}
+i\hbar\frac{\partial\psi}{\partial t}
 =
 \left(
 c\boldsymbol{\alpha}\cdot\hat{\mathbf p}
 +\beta mc^2
-\right)\psi(\mathbf r,t),
-\qquad
+\right)\psi,
+\\
 \hat{\mathbf p}=-i\hbar\nabla.
+\end{gathered}
 $$
 
-Here, $\psi$ is a four-component spinor, and the matrices $\alpha_i$ and $\beta$ satisfy the anticommutation relations required to reproduce the relativistic energy–momentum relation
+The matrices $\alpha_i$ and $\beta$ each square to the identity and anticommute in distinct pairs. When we square the free Dirac Hamiltonian, the cross terms therefore cancel, leaving the relativistic energy–momentum relation
 
 $$
 E^2=p^2c^2+m^2c^4.
@@ -532,17 +540,17 @@ $$
 
 A fully relativistic description of processes involving particle creation and annihilation, however, requires us to go further, toward quantum field theory.
 
-Looking back, much of the theory grows out of a small number of structural principles. The mathematical language becomes richer, the problems more complicated, and the physical settings increasingly unfamiliar. Yet states, operators, probabilities, symmetries, and unitary evolution remain at the center of the discussion.
+I keep coming back to our two-level system. After half a period all the energy probabilities were unchanged. Yet a single measurement of $\sigma_x$ could distinguish the two states with certainty. The same distinction between global and relative phases returned in the rotation of a spinor and in the correlations of an entangled pair.
 
-For me, the deeper understanding comes not simply from solving more difficult equations, but from gradually recognizing why the same structures keep appearing in different parts of physics.
+For me, a deeper understanding comes from gradually recognizing why the same structures keep appearing in different parts of physics.
 
 ---
 
 ## Further Reading
 
-For readers interested in exploring these ideas in greater depth:
+The following books and lecture notes cover the topics discussed here in more depth.
 
 1. D. J. Griffiths and D. F. Schroeter, *Introduction to Quantum Mechanics*, 3rd ed., Cambridge University Press (2018).
 2. R. Shankar, *Principles of Quantum Mechanics*, 2nd ed., Springer (1994).
 3. J. J. Sakurai and J. Napolitano, *Modern Quantum Mechanics*, 3rd ed., Cambridge University Press (2020).
-4. MIT OpenCourseWare, *8.05 Quantum Physics II*, *8.06 Quantum Physics III*, and *8.321 Quantum Theory I*.
+4. MIT OpenCourseWare, [*8.05 Quantum Physics II*](https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/), [*8.06 Quantum Physics III*](https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/), and [*8.321 Quantum Theory I*](https://ocw.mit.edu/courses/8-321-quantum-theory-i-fall-2017/).
