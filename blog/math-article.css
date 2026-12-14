@@ -123,11 +123,11 @@
   color: var(--muted);
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
-  text-decoration: none;
+  text-decoration-line: none;
 }
 
 .equation-number:is(:hover, :focus-visible) {
-  text-decoration: underline;
+  text-decoration-line: underline;
 }
 
 .post-content p a[href^="#equation-"] {
