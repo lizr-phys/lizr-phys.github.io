@@ -313,7 +313,7 @@ summary:focus-visible {
 .site-shell {
   width: min(100%, var(--page-width));
   margin: 0 auto;
-  padding: 32px 24px 80px;
+  padding-inline: 24px;
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 700px);
   justify-content: space-between;
@@ -397,12 +397,6 @@ summary:focus-visible {
   text-underline-offset: 3px;
 }
 
-.profile-sticky {
-  position: sticky;
-  top: 96px;
-  overflow: visible;
-}
-
 .profile-column {
   align-self: stretch;
 }
@@ -423,6 +417,32 @@ summary:focus-visible {
 
 .profile-image:hover {
   transform: translateY(-2px);
+}
+
+@media screen and (width > 860px) {
+  /* Keep the footer spacing out of the sticky column's scroll range. */
+  .content-column {
+    padding-block: 32px;
+  }
+
+  .profile-sticky {
+    position: sticky;
+    top: var(--bar-height);
+    height: calc(100dvh - var(--bar-height));
+    display: grid;
+    grid-template-rows: minmax(100px, 185px) auto auto;
+    align-content: start;
+    padding: clamp(16px, 25dvh - 112px, 32px) 8px;
+    margin-inline: -8px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .profile-image {
+    width: auto;
+    height: 100%;
+    min-height: 0;
+  }
 }
 
 .profile-heading {
@@ -736,11 +756,10 @@ html:has(.textbook-dialog[open]) {
     grid-template-columns: 1fr;
     gap: 58px;
     max-width: 720px;
-    padding-top: 38px;
+    padding-block: 38px 24px;
   }
 
   .profile-sticky {
-    position: static;
     display: grid;
     grid-template-columns: 180px minmax(0, 1fr);
     gap: 0 30px;
@@ -799,7 +818,7 @@ html:has(.textbook-dialog[open]) {
   }
 
   .site-shell {
-    padding: 30px 20px 52px;
+    padding: 30px 20px 24px;
     gap: 46px;
   }
 
