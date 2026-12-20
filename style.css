@@ -609,7 +609,8 @@ ul {
   clip-path: inset(0 calc(100% - 59px) 0 0);
 }
 
-.uestc-logo {
+.uestc-logo,
+.csu-logo {
   width: 72px;
   height: 72px;
 }
@@ -622,7 +623,7 @@ ul {
     object-position: left;
   }
 
-  :root[data-theme="dark"] .uestc-logo {
+  :root[data-theme="dark"] :is(.uestc-logo, .csu-logo) {
     border-radius: 50%;
     background: var(--text);
   }
@@ -873,7 +874,8 @@ html:has(.textbook-dialog[open]) {
     height: 54px;
   }
 
-  .uestc-logo {
+  .uestc-logo,
+  .csu-logo {
     width: 56px;
     height: 56px;
   }
