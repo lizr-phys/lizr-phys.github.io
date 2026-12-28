@@ -126,6 +126,19 @@
   margin-top: 0.5rem;
 }
 
+@media (min-width: 481px) {
+  .article-author::after {
+    content: "·";
+    margin-left: 0.55em;
+  }
+}
+
+@media (max-width: 480px) {
+  .article-author {
+    flex-basis: 100%;
+  }
+}
+
 .post-content {
   font-size: 1.0625rem;
   line-height: 1.7;
@@ -145,6 +158,47 @@
 
 .post-content p:last-child {
   margin-bottom: 0;
+}
+
+/* Long articles share the top bar's one-pixel rule as a reading indicator. */
+.reading-bar {
+  border-image: linear-gradient(to right, var(--text) var(--read), var(--rule) var(--read)) 1;
+}
+
+.reading-index ol[type="I"] {
+  padding-left: 2.35em;
+}
+
+.post-content h3 {
+  margin: 2.3rem 0 0.8rem;
+  font-size: 1.28rem;
+  line-height: 1.35;
+  text-wrap: balance;
+  break-after: avoid;
+}
+
+.post-content h3:first-child {
+  margin-top: 0;
+}
+
+.post-content blockquote {
+  margin: 1.5em 0;
+  padding-inline-start: clamp(1rem, 3vw, 1.5rem);
+  border-inline-start: 1px solid var(--rule);
+  break-inside: avoid;
+}
+
+.post-content blockquote:last-child {
+  margin-bottom: 0;
+}
+
+.post-content blockquote p:not(:last-child) {
+  margin-bottom: 0.5em;
+}
+
+.post-content blockquote p + p {
+  font-size: 0.9em;
+  color: var(--muted);
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {

@@ -2,11 +2,6 @@
   white-space: nowrap;
 }
 
-/* Share the existing one-pixel border with the reading indicator. */
-.reading-bar {
-  border-image: linear-gradient(to right, var(--text) var(--read), var(--rule) var(--read)) 1;
-}
-
 .equation-preview {
   position: fixed;
   z-index: 9;
@@ -62,24 +57,10 @@
   }
 }
 
-.math-article .post-content h3 {
-  margin: 2.3rem 0 0.8rem;
-  font-size: 1.28rem;
-  line-height: 1.35;
-}
-
-.math-article .post-content h3:first-child {
-  margin-top: 0;
-}
-
 .math-article .post-content h4 {
   margin: 1.6rem 0 0.65rem;
   font-size: 1.1rem;
   line-height: 1.4;
-}
-
-.math-article .post-content h3,
-.math-article .post-content h4 {
   text-wrap: balance;
   break-after: avoid;
 }

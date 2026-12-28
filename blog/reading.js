@@ -1,5 +1,5 @@
 (() => {
-  const article = document.querySelector(".math-article");
+  const article = document.querySelector(".article-content");
   const bar = document.querySelector(".topbar");
   if (!article || !bar) return;
 
