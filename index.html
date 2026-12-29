@@ -254,9 +254,15 @@
           <article class="research-project entry-content" aria-labelledby="llm-ptp-heading">
             <h4 id="llm-ptp-heading">LLM-PTP</h4>
             <p>
-              LLM-PTP combines GPUs with processing-in-memory (PIM) hardware for large language model inference.
-              It uses address translation to reduce data rearrangement on the GPU and adjusts which operations run in memory during decoding.
+              LLM-PTP separates key placement from the computation of attention scores during large language model decoding.
+              When a GPU and a processing-in-memory (PIM) device both hold the keys, the scheduler can switch between them as traffic on the interconnect changes.
             </p>
+            <p>
+              <cite>LLM-PTP: Coordinating Operator Placement and Data Layout Management for GPU&ndash;PIM LLM&nbsp;Decoding</cite>.
+              Gang&nbsp;Liu, <strong>Zhuoran&nbsp;Li</strong>&nbsp;(first&nbsp;student&nbsp;author), Guizhe&nbsp;Zhang, Junyan&nbsp;Hu, Jianguo&nbsp;Chen, and Lixin&nbsp;Duan.
+              Submitted to IEEE&nbsp;Transactions on&nbsp;Computers.
+            </p>
+            <p><a href="https://github.com/lizr-phys/LLM-PTP-experiment-code" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
           </article>
           <article class="research-project entry-content" aria-labelledby="dirac-pinn-heading">
             <h4 id="dirac-pinn-heading">Physics-Informed Neural Networks for the Dirac Equation</h4>
