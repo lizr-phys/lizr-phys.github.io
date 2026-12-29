@@ -126,17 +126,10 @@
   margin-top: 0.5rem;
 }
 
-@media (min-width: 481px) {
-  .article-author::after {
-    content: "·";
-    margin-left: 0.55em;
-  }
-}
-
-@media (max-width: 480px) {
-  .article-author {
-    flex-basis: 100%;
-  }
+.article-content .phrase {
+  display: inline-block;
+  max-width: 100%;
+  text-wrap: balance;
 }
 
 .post-content {
