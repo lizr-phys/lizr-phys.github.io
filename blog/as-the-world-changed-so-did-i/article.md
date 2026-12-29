@@ -20,13 +20,13 @@ One of my courses that fall, *Mathematical Methods of Physics*, had given me the
 
 Even in introductory physics, I’d had an inkling of a curious intimacy between the two subjects. Now I was beginning to see the family resemblance. A string vibrates. A piece of hot metal cools. Light travels through space. Lay their equations side by side, and you begin to recognize the same eyes in the faces of perfect strangers.
 
-[Eugene Wigner](https://math.dartmouth.edu/~matc/MathDrama/reading/Wigner.html) once marveled at the almost mysterious effectiveness of mathematics in the natural sciences. Looking the other way down the same road, [Joseph Fourier](https://fr.wikisource.org/wiki/Th%C3%A9orie_analytique_de_la_chaleur/Discours_pr%C3%A9liminaire) had written more than a century earlier, “The close study of nature is the most fertile source of mathematical discoveries.”
+Eugene Wigner once marveled at the almost mysterious effectiveness of mathematics in the natural sciences. Looking the other way down the same road, Joseph Fourier had written more than a century earlier, “The close study of nature is the most fertile source of mathematical discoveries.”
 
 I have a rather sweeping opinion on the subject, which I’ve been known to air quite freely. Anyone who thinks mathematics is a tool for physics and physics an application of mathematics probably hasn’t gone very far into either. Given how far I’ve gone into either, this is a perilous thing to say. But imagine a question about heat giving rise to a whole province of mathematics. Imagine, too, a mathematician working something out for the sheer pleasure of it, and a physicist coming along generations later and saying, “There. That’s what light does.”
 
 By the time my heart began to mend, I’d fallen for mathematical physics.
 
-In February, I went to Mount Lao with my family. It was beautiful. Toward the end of the month, I quit the tutoring work and learned, quite by chance, that the [Yau College Student Mathematics Contest](https://yau-contest.com/en/page-Introduction.html) had a mathematical physics division. A look at the syllabus confirmed that there was a gratifying amount of physics in it.
+In February, I went to Mount Lao with my family. It was beautiful. Toward the end of the month, I quit the tutoring work and learned, quite by chance, that the Yau College Student Mathematics Contest had a mathematical physics division. A look at the syllabus confirmed that there was a gratifying amount of physics in it.
 
 I thought I’d give it a go.
 
@@ -34,7 +34,7 @@ I thought I’d give it a go.
 
 At this point, I had yet to take a single one of the four courses at the heart of a Chinese undergraduate education in theoretical physics. I hadn’t even finished introductory physics. Atomic physics still lay ahead. As soon as term began, I disappeared into the library.
 
-Theoretical mechanics came first. On Bilibili, I found a series of lectures by [Professor Ren](https://www.bilibili.com/video/BV1qV411X7Yp/) of Harbin Institute of Technology. He had a gift for clarity, and whenever the going got interesting, he’d work through the derivation by hand. I learned to describe motion in generalized coordinates and to look at the laws of mechanics through the calculus of variations.
+Theoretical mechanics came first. On Bilibili, I found a series of lectures by Professor Ren of Harbin Institute of Technology. He had a gift for clarity, and whenever the going got interesting, he’d work through the derivation by hand. I learned to describe motion in generalized coordinates and to look at the laws of mechanics through the calculus of variations.
 
 Where I ought to have stumbled through a dozen problems on my own, I often settled for watching him walk gracefully through one. I knew how much of learning physics happens in the stumbling. At the time, I was willing to trade a great deal for a few more lines I could put down on paper in the exam room in May.
 
@@ -50,7 +50,7 @@ Of course, I did occasionally leave the library. My clearest memory of an outing
 
 Some classmates and I went to the one at the teachers’ college. There we found a whole collection of the textbooks we’d used in primary school. How little it took then to make me happy! In the morning, there was a thing in the world I didn’t know, and by the afternoon I knew it. I hope I never get too old for that.
 
-“The Child is father of the Man,” wrote [Wordsworth](https://poets.org/poem/my-heart-leaps). I’m also fond of a defiant line the young [Évariste Galois](https://www.pourlascience.fr/sd/histoire-sciences/obstine-mais-maudit-4972.php) delivered in court. Borrowing rather freely from him, I’d like to say to all of us, “We are children, yes, but children on the march, full of strength and courage.”
+“The Child is father of the Man,” wrote Wordsworth. I’m also fond of a defiant line the young Évariste Galois delivered in court. Borrowing rather freely from him, I’d like to say to all of us, “We are children, yes, but children on the march, full of strength and courage.”
 
 April brought my first real encounter with a coding agent. I’d downloaded Cursor once, found myself short of anything in particular to build, and left it at that. With the Codex desktop app, I soon had a little creation called PHTI. You answered a few questions, and it told you which physicist you most resembled in temperament.
 
@@ -64,7 +64,7 @@ The prizes tended to go to students from the country’s top universities, and I
 
 The next day, I visited Thousand Buddha Mountain and the Shandong Museum and wandered around Jinan. It was the first time I’d left Qingdao since starting university and the first time in my life I’d traveled alone. What an extraordinary arrangement it was to arrive in a strange city and find that the entire question of where to go next had been left to me! I’d like to try it in more cities, and in more countries too.
 
-A few days after I got back, OpenAI released a piece of mathematics its model had done on its own. Put a number of points in a plane. How many pairs can you get to lie exactly one unit apart? With an unexpected construction, the model had disproved [a long-standing conjecture of Paul Erdős](https://openai.com/index/model-disproves-discrete-geometry-conjecture/) about how fast that number could grow.
+A few days after I got back, OpenAI released a piece of mathematics its model had done on its own. Put a number of points in a plane. How many pairs can you get to lie exactly one unit apart? With an unexpected construction, the model had disproved a long-standing conjecture of Paul Erdős about how fast that number could grow.
 
 At the beginning of the year, as I recalled, there were still math contests on which AI couldn’t get a perfect score. Now it was overturning conjectures? I was briefly stunned. Then I came across a few mathematicians describing the result as low-hanging fruit, which made me feel considerably better.
 
@@ -92,11 +92,11 @@ Early on, I read quite a bit of quantum optics. I’d been in touch with a profe
 
 On Bilibili, I found Si Li’s course for science students at Tsinghua’s Qiuzhen College. There they were again—vector spaces, linear maps, eigenvalues. How much of a course you’ve already taken can turn out to be entirely new to you! The view had opened up in every direction. What fun it was to learn mathematics again.
 
-In his [Nobel lecture](https://www.nobelprize.org/uploads/2018/06/born-lecture.pdf#page=5), Max Born recalled spending a week in the summer of 1925 puzzling over a peculiar rule of multiplication in a paper by Heisenberg. Then a piece of algebra he’d learned from his own teacher came back to him. He knew this rule. It was matrix multiplication.
+In his Nobel lecture, Max Born recalled spending a week in the summer of 1925 puzzling over a peculiar rule of multiplication in a paper by Heisenberg. Then a piece of algebra he’d learned from his own teacher came back to him. He knew this rule. It was matrix multiplication.
 
 A little over a century ago, Born recognized matrices in quantum mechanics. This summer, thanks to quantum mechanics, I made the acquaintance of linear algebra all over again. The contribution of the second event to the advancement of human knowledge was, I think, negligible.
 
-In July, I was elated to see two Chinese mathematicians, Yu Deng and Hong Wang, win [Fields Medals](https://www.mathunion.org/imu-awards/fields-medal/fields-medals-2026). Wang’s work ranges across harmonic analysis and geometric measure theory, with major advances on the three-dimensional Kakeya problem. One of the things Deng and his collaborators had done was to derive the Boltzmann equation for a dilute gas rigorously from the Newtonian dynamics of hard spheres.
+In July, I was elated to see two Chinese mathematicians, Yu Deng and Hong Wang, win Fields Medals. Wang’s work ranges across harmonic analysis and geometric measure theory, with major advances on the three-dimensional Kakeya problem. One of the things Deng and his collaborators had done was to derive the Boltzmann equation for a dilute gas rigorously from the Newtonian dynamics of hard spheres.
 
 One ball hits another, which hits another, each collision going by Newton’s rules. What limit must we take to earn the right to change the subject of the sentence and speak of a gas?
 
@@ -110,7 +110,7 @@ With the guidance of three faculty members, I built a model, ran nine sets of co
 
 I doubt the paper would fetch much in the academic marketplace. To me, it was worth a great deal. A certain partiality toward one’s firstborn may have had something to do with it. I also knew how much care I’d taken, and I believed a teacher could put the result to good use.
 
-[Henri Poincaré](https://fr.wikisource.org/wiki/Page:Poincar%C3%A9_-_Science_et_m%C3%A9thode_%28%C3%89dition_d%C3%A9finitive%29.djvu/32) wrote that the scientist takes pleasure in studying nature because nature is beautiful.
+Henri Poincaré wrote that the scientist takes pleasure in studying nature because nature is beautiful.
 
 I can vouch, at least, for the pleasure I took in that basin of water.
 
@@ -126,7 +126,7 @@ I had no formal training in computer science, and my grasp of digital circuits a
 
 So in September, I found myself in the odd position of asking AI to help me work out how to make it think faster, while feeling privately rather alarmed at how fast it could think already.
 
-Mathematical breakthroughs kept coming. OpenAI published [a proposed proof](https://openai.com/index/navier-stokes-solution/) addressing the Navier–Stokes existence and smoothness problem, one of the Millennium Prize Problems, along with a formalization in Lean.
+Mathematical breakthroughs kept coming. OpenAI published a proposed proof addressing the Navier–Stokes existence and smoothness problem, one of the Millennium Prize Problems, along with a formalization in Lean.
 
 In May, I’d been reassured to hear that the fruit hung low. By September, I’d been craning my neck for so long that, to borrow a favorite expression from my corner of the internet, I was slumped in my chair, dizzy.
 
@@ -146,7 +146,7 @@ I want to discover something new. I’d like to publish good papers. I’d like 
 
 But is a result the whole point of doing research?
 
-In high school, I used to have two lines from the Tang poet [Du Fu](https://zh.wikisource.org/zh-hans/%E6%9B%B2%E6%B1%9F%E4%BA%8C%E9%A6%96)’s “Qujiang” as my status on QQ, the messaging app. Here’s roughly how I’d translate them.
+In high school, I used to have two lines from the Tang poet Du Fu’s “Qujiang” as my status on QQ, the messaging app. Here’s roughly how I’d translate them.
 
 > Ponder the ways of things, and take your pleasure.\
 > Why let a hollow name put fetters on this life?
@@ -161,7 +161,7 @@ It’s the going I’d hate to miss.
 
 As it happened, the very technology that had made me question the point of learning mathematics led me straight into learning Lean. I kept seeing AI-generated proofs being checked in Lean. A proof could check out down to the last symbol, and I could still be sitting there wondering how on earth anyone had thought of it. That distance between being sure and seeing why fascinated me. Could I teach a computer to check some of the physics I’d learned?
 
-With AI’s help, I submitted three pull requests to [Physlib](https://physlib.io/) on GitHub. They covered Dirac’s gamma matrices, angular momentum, and the raising and lowering operators. It felt awfully good to see them merged. In the spring, I’d been struggling to read the language of physicists. By autumn, I was trying to explain it to a computer.
+With AI’s help, I submitted three pull requests to Physlib on GitHub. They covered Dirac’s gamma matrices, angular momentum, and the raising and lowering operators. It felt awfully good to see them merged. In the spring, I’d been struggling to read the language of physicists. By autumn, I was trying to explain it to a computer.
 
 Toward the end of September, I joined the Physlib community for an online Coffee Chat. I heard all sorts of intriguing ideas. Every so often, it struck me afresh that there were enough people in the world keen on this exceedingly particular thing to get together for coffee, and that I was one of them. I felt very lucky, and very happy.
 
@@ -173,7 +173,7 @@ My first semester as a junior has been fairly uneventful in the classroom, with 
 
 I still wouldn’t say I prepared properly for the English exam in December, though I put considerable effort into practicing the essay this time. I’m sure I’ve passed. There, I’ve put it in writing.
 
-Suddenly, it was December. OpenAI and Anthropic were releasing models so fast I could barely finish being astonished by one before the next arrived. There were [proposed solutions](https://www.claymath.org/news/millennium-prize-problems-update-2/) to more Millennium Prize Problems. In some of the work I was reading about, whole new mathematical theories seemed to be taking shape. Well beyond mathematics, too, the models could now do any number of jobs independently, often a great deal better than we could.
+Suddenly, it was December. OpenAI and Anthropic were releasing models so fast I could barely finish being astonished by one before the next arrived. There were proposed solutions to more Millennium Prize Problems. In some of the work I was reading about, whole new mathematical theories seemed to be taking shape. Well beyond mathematics, too, the models could now do any number of jobs independently, often a great deal better than we could.
 
 There I was again, slumped in my chair, dizzy.
 
@@ -189,9 +189,9 @@ I still wanted to do physics.
 
 In December, I decided to look for a research internship. The Tsung-Dao Lee Institute had a formal undergraduate research program, and I wrote to several potential supervisors. None of those applications worked out. Perhaps my GPA was too low.
 
-Then ChatGPT suggested I look up [Zhian Jia](https://polyidoit.github.io/jia/).
+Then ChatGPT suggested I look up Zhian Jia.
 
-Again and again, I’d find in his prose some thought of my own I’d never quite managed to put into words. [Poincaré once called](https://fr.wikisource.org/wiki/Page:Poincar%C3%A9_-_Science_et_m%C3%A9thode_%28%C3%89dition_d%C3%A9finitive%29.djvu/47) mathematics “the art of giving the same name to different things.” Dr. Jia was interested in finding mathematical structures shared by very different physical systems. There they were again, the family resemblances that had so delighted me in Mathematical Methods. The further I read, the more I found we had in common, right down to certain thoughts about literature and how to live.
+Again and again, I’d find in his prose some thought of my own I’d never quite managed to put into words. Poincaré once called mathematics “the art of giving the same name to different things.” Dr. Jia was interested in finding mathematical structures shared by very different physical systems. There they were again, the family resemblances that had so delighted me in Mathematical Methods. The further I read, the more I found we had in common, right down to certain thoughts about literature and how to live.
 
 Then I found his account on Douyin.
 
@@ -260,4 +260,4 @@ ChatGPT sent me these two lines as a year-end gift. I’ll give Shakespeare the 
 > There are more things in heaven and earth, Horatio,\
 > Than are dreamt of in your philosophy.
 >
-> — William Shakespeare, *Hamlet*, [Act I, Scene V](https://www.folger.edu/explore/shakespeares-works/hamlet/read/1/5/)
+> — William Shakespeare, *Hamlet*, Act I, Scene V
