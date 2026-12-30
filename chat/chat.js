@@ -3,7 +3,6 @@
   const launch = document.getElementById("chat-launch");
   if (!dialog?.showModal || location.protocol === "file:") return;
   const localServer = ["localhost", "127.0.0.1"].includes(location.hostname);
-  if (localServer) document.getElementById("chat-provider").textContent = "Powered by DeepSeek";
 
   const welcome = document.getElementById("chat-welcome");
   const log = document.getElementById("chat-log");
