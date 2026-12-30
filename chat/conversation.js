@@ -7,10 +7,9 @@ const hints = [
 
 const email = "You can email him at lizr.phys@gmail.com.";
 const refused = "I’ll pass. Find an Easter egg to get me talking again.";
-const refusalTurn = 3;
 
-export function newChat() {
-  return { step: "", history: [] };
+export function newChat({ ordinaryLimit = 2 } = {}) {
+  return { step: "", history: [], ordinaryLimit };
 }
 
 function normalize(input) {
@@ -105,7 +104,7 @@ export function localReply(chat, input, wechat) {
   }
 
   chat.step = "";
-  if (chat.history.length / 2 >= refusalTurn - 1) return { reply: refused };
+  if (chat.history.length / 2 >= chat.ordinaryLimit) return { reply: refused };
   return null;
 }
 

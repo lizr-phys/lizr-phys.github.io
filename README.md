@@ -126,7 +126,7 @@ Open `index.html` directly to view the homepage without chat.
 
 ### Rannie
 
-GitHub Pages runs a small English guide in the browser. It answers questions about Zhuoran using public facts, with no API calls. The guide and local preview share both hidden conversations and the three-question limit. Keep private details out of the browser version. Visitors can inspect its code.
+GitHub Pages runs a small English guide in the browser. It answers questions about Zhuoran using public facts, with no API calls. The guide answers five consecutive ordinary questions, then declines the sixth and later ones. The local DeepSeek preview still answers two and declines the third. Entering either hidden conversation resets the count. The link to `/#rannie` in *About This Blog* opens the chat directly. Keep private details out of the browser version. Visitors can inspect its code.
 
 For the DeepSeek version, run `node server/preview.mjs` from the repository root with Node.js 24, then open the printed loopback URL. No package installation or build is needed. Use Ctrl+C to stop the server.
 

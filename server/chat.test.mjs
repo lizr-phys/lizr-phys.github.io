@@ -14,22 +14,30 @@ function conversation() {
   };
 }
 
-test("Rannie works on static pages without the model or a shared session", () => {
+test("the static guide answers five questions, declines the sixth, and resets on either hidden conversation", () => {
   const ask = createGuide("test-id");
-  assert.match(ask("What's your name?").reply, /Rannie/);
-  assert.match(ask("Tell me sth").reply, /quantum information theory over winter break/);
-  assert.match(ask("What's next?").reply, /pass/);
+  function checkLimit() {
+    assert.match(ask("What's your name?").reply, /Rannie/);
+    assert.match(ask("Tell me sth").reply, /quantum information theory over winter break/);
+    assert.match(ask("His hobbies?").reply, /Teamfight/);
+    assert.match(ask("His blog?").reply, /essays/);
+    assert.match(ask("LLM-PTP?").reply, /has been submitted/);
+    assert.match(ask("What's next?").reply, /pass/);
+    assert.match(ask("One more?").reply, /pass/);
+  }
+  checkLimit();
   assert.match(ask("Who is his favourite physicist?").reply, /electron/);
   assert.match(ask("idk").reply, /notation/);
   assert.equal(ask("Dirac?").action, "motto");
+  checkLimit();
   assert.equal(ask("WeChat?").action, "email");
   assert.match(ask("Another way?").reply, /WeChat ID/);
   assert.notEqual(createGuide("test-id")("yes").reply, "test-id");
   assert.equal(ask("Yes please").reply, "test-id");
-  assert.match(ask("LLM-PTP?").reply, /has been submitted/);
+  checkLimit();
 });
 
-test("the third miss is refused until a hidden conversation starts", () => {
+test("the local DeepSeek preview still refuses the third miss until a hidden conversation starts", () => {
   const ask = conversation();
   assert.equal(ask("What does he like about physics?").reply, "normal");
   assert.equal(ask("Can you draft an email for me?").reply, "normal");

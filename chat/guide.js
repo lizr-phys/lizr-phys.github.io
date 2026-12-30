@@ -1,4 +1,4 @@
-import { localReply, newChat, rememberReply } from "./conversation.js";
+import { localReply, newChat, rememberReply } from "./conversation.js?v=20261230-five";
 
 // GitHub Pages has no application server. Only use public homepage facts here.
 const topics = [
@@ -26,7 +26,7 @@ const topics = [
 ];
 
 export function createGuide(wechat) {
-  const chat = newChat();
+  const chat = newChat({ ordinaryLimit: 5 });
   return question => {
     const local = localReply(chat, question, wechat);
     if (local) return local;

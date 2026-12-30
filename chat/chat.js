@@ -31,13 +31,19 @@
   }
 
   launch.hidden = false;
-  launch.addEventListener("click", () => {
+  function openChat() {
+    if (dialog.open) return;
     if (localServer) id = crypto.randomUUID();
     fitViewport();
     viewport?.addEventListener("resize", fitViewport);
     viewport?.addEventListener("scroll", fitViewport);
     dialog.showModal();
-  });
+  }
+  launch.addEventListener("click", openChat);
+  if (location.hash === "#rannie") {
+    history.replaceState(history.state, "", location.pathname + location.search);
+    openChat();
+  }
   document.getElementById("chat-close").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", event => {
     if (event.target !== dialog) return;
@@ -115,7 +121,7 @@
     try {
       if (!localServer) {
         if (!guide) {
-          const { createGuide } = await import("./guide.js");
+          const { createGuide } = await import("./guide.js?v=20261230-five");
           if (request.signal.aborted) return;
           const address = document.querySelector('.profile-links a[href$="@163.com"]');
           guide = createGuide(address?.textContent.trim().split("@")[0]);
