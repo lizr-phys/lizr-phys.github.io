@@ -122,9 +122,19 @@ target="_blank" rel="noopener noreferrer"
 
 ## Local Preview
 
-Open `index.html` directly in a browser.
+Open `index.html` directly to view the homepage without chat.
 
-No build step, framework, package manager, backend, database, login system, or server is required.
+### Rannie
+
+GitHub Pages runs a small English guide in the browser. It answers questions about Zhuoran using public facts, with no API calls. The guide and local preview share both hidden conversations and the three-question limit. Keep private details out of the browser version. Visitors can inspect its code.
+
+For the DeepSeek version, run `node server/preview.mjs` from the repository root with Node.js 24, then open the printed loopback URL. No package installation or build is needed. Use Ctrl+C to stop the server.
+
+The server reads `DEEPSEEK_API_KEY` and `CHAT_WECHAT` from the environment or a private file outside the site at `%LOCALAPPDATA%\ZhuoranHomepage\chat.env` on Windows or `~/ZhuoranHomepage/chat.env` elsewhere. Use one `NAME=value` per line. Keep credentials out of the repository.
+
+The two hidden conversations run locally. General questions and recent ordinary turns go to DeepSeek Flash. Closing the dialog discards the local session. Abandoned sessions expire after 30 minutes of inactivity. This preview binds to the local machine only.
+
+Run `node --test server/chat.test.mjs` to check the conversation rules and stream handling offline.
 
 ## Image Sources
 

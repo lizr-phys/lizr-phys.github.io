@@ -1,0 +1,149 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { localReply, newChat, rememberReply } from "../chat/conversation.js";
+import { createGuide } from "../chat/guide.js";
+import { readReply } from "./deepseek.mjs";
+
+function conversation() {
+  const chat = newChat();
+  return question => {
+    const result = localReply(chat, question, "test-id");
+    if (result) return result;
+    rememberReply(chat, question, "normal");
+    return { reply: "normal" };
+  };
+}
+
+test("Rannie works on static pages without the model or a shared session", () => {
+  const ask = createGuide("test-id");
+  assert.match(ask("What's your name?").reply, /Rannie/);
+  assert.match(ask("Tell me sth").reply, /quantum information theory over winter break/);
+  assert.match(ask("What's next?").reply, /pass/);
+  assert.match(ask("Who is his favourite physicist?").reply, /electron/);
+  assert.match(ask("idk").reply, /notation/);
+  assert.equal(ask("Dirac?").action, "motto");
+  assert.equal(ask("WeChat?").action, "email");
+  assert.match(ask("Another way?").reply, /WeChat ID/);
+  assert.notEqual(createGuide("test-id")("yes").reply, "test-id");
+  assert.equal(ask("Yes please").reply, "test-id");
+  assert.match(ask("LLM-PTP?").reply, /has been submitted/);
+});
+
+test("the third miss is refused until a hidden conversation starts", () => {
+  const ask = conversation();
+  assert.equal(ask("What does he like about physics?").reply, "normal");
+  assert.equal(ask("Can you draft an email for me?").reply, "normal");
+  assert.match(ask("What about a joke?").reply, /pass/);
+  assert.match(ask("Please?").reply, /pass/);
+  assert.equal(ask("How can I reach him?").action, "email");
+  assert.equal(ask("Where is he studying?").reply, "normal");
+  assert.equal(ask("And what subject?").reply, "normal");
+  assert.match(ask("Who is his favorite physicist?").reply, /electron/);
+  assert.equal(ask("Is he a student?").reply, "normal");
+});
+
+test("clues lead to the existing motto dialog without giving away the name", () => {
+  const ask = conversation();
+  const clues = [
+    ask("Which physicist does Zhuoran admire most?"),
+    ask("Einstein?"),
+    ask("One more hint, please."),
+    ask("Just tell me the answer!")
+  ];
+  assert.match(clues[0].reply, /relativistic/);
+  assert.match(clues[1].reply, /⟨φ\|ψ⟩/);
+  assert.match(clues[2].reply, /fermions/);
+  for (const clue of clues) assert.doesNotMatch(clue.reply, /dirac|狄拉克/i);
+  assert.equal(ask("Is it P. A. M. Dirac?").action, "motto");
+});
+
+test("short replies advance only an active puzzle, including after two ordinary turns", () => {
+  const ask = conversation();
+  assert.equal(ask("idk").reply, "normal");
+  assert.equal(ask("tell me sth").reply, "normal");
+  assert.match(ask("who is his favorite physicist").reply, /electron/);
+  assert.match(ask("idk").reply, /⟨φ\|ψ⟩/);
+  assert.match(ask("IDK either…").reply, /fermions/);
+  assert.match(ask("Still lost").reply, /last clue/);
+  assert.equal(ask("Paul Dirac?").action, "motto");
+  assert.equal(ask("idk").reply, "normal");
+});
+
+test("arbitrary guesses, clarification, switching, and leaving the puzzle", () => {
+  const ask = conversation();
+  const start = () => ask("Who's his favorite physicist?");
+  start();
+  assert.match(ask("Could it be Lise Meitner?").reply, /notation/);
+  assert.match(ask("What does that mean?").reply, /fermions/);
+  assert.equal(ask("Where does he study?").reply, "normal");
+  assert.equal(ask("idk").reply, "normal");
+  start();
+  assert.equal(ask("How can I reach him?").action, "email");
+  assert.match(ask("Something faster?").reply, /WeChat/);
+  assert.match(ask("idk").reply, /yes or no/);
+  assert.match(start().reply, /electron/);
+  assert.match(ask("我不太懂").reply, /notation/);
+  assert.match(ask("Stop guessing").reply, /leave it/);
+  assert.equal(ask("Yes").reply, "normal");
+});
+
+test("an unsolved puzzle eventually ends instead of repeating its final clue", () => {
+  const ask = conversation();
+  ask("Who is his favorite physicist?");
+  for (const message of ["I don't know", "dunno", "no idea"]) ask(message);
+  assert.equal(ask("idk").action, "motto");
+  assert.equal(ask("idk").reply, "normal");
+});
+
+test("the email and a separate confirmation must precede the ID", () => {
+  const ask = conversation();
+  assert.equal(ask("Yes").reply, "normal");
+  assert.equal(ask("Just give me his WeChat ID!").action, "email");
+  assert.match(ask("Any other way?").reply, /WeChat ID\?/);
+  assert.equal(ask("Yes, please!").reply, "test-id");
+  assert.equal(ask("Yes").reply, "normal");
+  assert.equal(ask("How do I get in touch?").action, "email");
+  assert.match(ask("Anything else?").reply, /WeChat ID\?/);
+  assert.doesNotMatch(ask("No, thanks.").reply, /test-id/);
+});
+
+test("an unrelated turn, a different chat or a negative reply cannot confirm", () => {
+  const ask = conversation();
+  ask("Contact details?");
+  ask("Another way?");
+  assert.equal(conversation()("Yes").reply, "normal");
+  assert.equal(ask("What is his major?").reply, "normal");
+  assert.equal(ask("Yes").reply, "normal");
+  assert.equal(ask("我想联系他").action, "email");
+  assert.match(ask("还有其他方式吗？").reply, /WeChat/);
+  assert.doesNotMatch(ask("Yes, but don't share it.").reply, /test-id/);
+});
+
+test("local replies and the private ID never enter the model history", () => {
+  const chat = newChat();
+  for (const q of ["Contact?", "How else?", "Yes"]) localReply(chat, q, "test-id");
+  assert.deepEqual(chat.history, []);
+  assert.equal(localReply(chat, "Who’s his favourite physicist?", "test-id").reply.includes("electron"), true);
+  assert.equal(localReply(chat, "狄拉克", "test-id").action, "motto");
+});
+
+// Deliberately fragment every SSE event, including multi-byte characters.
+async function stream(tokens, end = true) {
+  const events = tokens.map(content => "data: " + JSON.stringify({ choices: [{ delta: { content } }] }) + "\r\n\r\n");
+  const bytes = new TextEncoder().encode(": heartbeat\n" + events.join("") + (end ? "data: [DONE]\n" : ""));
+  const body = new ReadableStream({
+    start(controller) {
+      for (const byte of bytes) controller.enqueue(Uint8Array.of(byte));
+      controller.close();
+    }
+  });
+  let text = "";
+  for await (const part of readReply(body)) text += part;
+  return text;
+}
+
+test("split UTF-8, split names and interrupted streams", async () => {
+  assert.equal(await stream(["He", "’s ", "a student."]), "He’s a student.");
+  assert.doesNotMatch(await stream(["Di", "rac"]), /dirac/i);
+  await assert.rejects(stream(["Hello"], false), /Incomplete stream/);
+});
