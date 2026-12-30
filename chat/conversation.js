@@ -8,13 +8,22 @@ const hints = [
 const email = "You can email him at lizr.phys@gmail.com.";
 const refused = "I’ll pass. Find an Easter egg to get me talking again.";
 
-export function newChat({ ordinaryLimit = 2 } = {}) {
-  return { step: "", history: [], ordinaryLimit };
+export function newChat({ ordinaryLimit = 2, researchInterests } = {}) {
+  return { step: "", history: [], ordinaryLimit, researchInterests };
 }
 
 function normalize(input) {
   return input.normalize("NFKC").toLowerCase().replace(/[’']/gu, "")
     .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+
+function asksAboutResearchInterests(text) {
+  if (/\b(?:research|academic|scientific) (?:interests?|areas?|fields?|directions?|focus|topics?)\b|研究兴趣|科研兴趣|研究方向|研究领域|学术兴趣/.test(text)) return true;
+  if (/\b(hobbies|hobby|outside|spare time|free time)\b|业余|爱好/.test(text)) return false;
+  if (/\b(interested in|interests?|fields? of study|areas? of expertise|speciali[sz]es?|speciali[sz]ation)\b|感兴趣|学术方向/.test(text)) return true;
+  if (/\b(winter|plans?|papers?|publications?|projects?|internships?|llm|gpu|pim|pinns?|physlib|washbasin)\b|寒假|计划|实习|论文|项目/.test(text)) return false;
+  if (/^(?:(?:what about|how about|does (?:he|zhuoran) study) )?(?:theoretical physics|quantum (?:computing|machine learning|information(?: theory)?)|量子计算|理论物理|量子机器学习|量子信息理论)$/.test(text)) return true;
+  return /\b(research|researching|researches|(?:his|your|zhuorans|which|what) fields?|focus(?:es)? on|(?:branch|branches|areas?) of physics)\b|研究|科研|学术领域/.test(text);
 }
 
 function aboutPhysicist(text) {
@@ -69,10 +78,7 @@ function affirmative(text) {
     || /^(是|是的|好|好的|想|想要|对|对的|要|可以|没错|给我吧)$/.test(answer);
 }
 
-// Only ordinary turns go to the answer provider. Each successful pair counts as one miss.
-// A local reply takes precedence even when the conversation is locked.
-export function localReply(chat, input, wechat) {
-  const text = normalize(input);
+function hiddenReply(chat, text, wechat) {
   const step = chat.step;
   function hit(reply, next = "", action = "") {
     chat.step = next;
@@ -102,10 +108,23 @@ export function localReply(chat, input, wechat) {
     if (index === hints.length) return hit("Try your guess under the German motto.", "", "motto");
     return hit(hints[index], index + 1);
   }
+}
 
+export function localReply(chat, input, wechat) {
+  const text = normalize(input);
+  const quoteInterests = chat.researchInterests && asksAboutResearchInterests(text)
+    && !aboutContact(text) && !aboutPhysicist(text);
+  if (!quoteInterests) {
+    const hidden = hiddenReply(chat, text, wechat);
+    if (hidden) return hidden;
+  }
   chat.step = "";
   if (chat.history.length / 2 >= chat.ordinaryLimit) return { reply: refused };
-  return null;
+  if (!quoteInterests) return null;
+
+  // A verbatim answer is an ordinary turn. It neither unlocks nor resets the chat.
+  rememberReply(chat, input, chat.researchInterests);
+  return { reply: chat.researchInterests };
 }
 
 export function rememberReply(chat, question, answer) {

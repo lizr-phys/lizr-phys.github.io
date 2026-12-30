@@ -121,10 +121,11 @@
     try {
       if (!localServer) {
         if (!guide) {
-          const { createGuide } = await import("./guide.js?v=20261230-five");
+          const { createGuide } = await import("./guide.js?v=20261230-interests");
           if (request.signal.aborted) return;
           const address = document.querySelector('.profile-links a[href$="@163.com"]');
-          guide = createGuide(address?.textContent.trim().split("@")[0]);
+          const interests = document.getElementById("research-interests").textContent.trim();
+          guide = createGuide(address?.textContent.trim().split("@")[0], interests);
         }
         const { reply, action } = guide(question);
         answer.textContent = reply;

@@ -3,7 +3,7 @@ import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { extname, join } from "node:path";
 import { newChat, localReply, rememberReply } from "../chat/conversation.js";
-import { deepseek } from "./deepseek.mjs";
+import { deepseek, researchInterests } from "./deepseek.mjs";
 
 const root = join(import.meta.dirname, "..");
 const settings = join(process.env.LOCALAPPDATA || process.env.HOME, "ZhuoranHomepage", "chat.env");
@@ -45,7 +45,7 @@ async function chatRequest(req, res) {
   const question = input.trim();
   if (!question) return res.writeHead(400).end();
 
-  const chat = sessions.get(id) || newChat();
+  const chat = sessions.get(id) || newChat({ researchInterests });
   if (chat.pending) return res.writeHead(409).end();
   chat.updated = Date.now();
   sessions.set(id, chat);

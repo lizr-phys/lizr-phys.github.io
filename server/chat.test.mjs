@@ -2,10 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { localReply, newChat, rememberReply } from "../chat/conversation.js";
 import { createGuide } from "../chat/guide.js";
-import { readReply } from "./deepseek.mjs";
+import { readReply, researchInterests } from "./deepseek.mjs";
 
 function conversation() {
-  const chat = newChat();
+  const chat = newChat({ researchInterests });
   return question => {
     const result = localReply(chat, question, "test-id");
     if (result) return result;
@@ -14,8 +14,33 @@ function conversation() {
   };
 }
 
+test("the guide and the preview quote the full Research Interests paragraph", () => {
+  assert.equal(researchInterests, "Theoretical physics, quantum information theory, quantum computing, and quantum machine learning.");
+  for (const query of [
+    "What are his research interests?", "Hi Rannie, what is Zhuoran interested in?",
+    "His research?", "What fields does he study?", "Does he have an interest in quantum computing?",
+    "What are his research interests beyond LLM-PTP?", "他的研究方向是什么？", "他对什么感兴趣？",
+    "Quantum machine learning?", "Does he study theoretical physics?"
+  ]) {
+    assert.equal(createGuide("test-id", researchInterests)(query).reply, researchInterests);
+    assert.equal(conversation()(query).reply, researchInterests);
+  }
+});
+
+test("interests are ordinary replies, separate from plans, projects, and hobbies", () => {
+  const ask = createGuide("test-id", researchInterests);
+  assert.match(ask("His winter research plans?").reply, /plans to work/);
+  assert.match(ask("His research projects?").reply, /wave packets/);
+  assert.match(ask("His hobbies?").reply, /Teamfight/);
+  assert.match(ask("LLM-PTP paper?").reply, /submitted/);
+  assert.equal(ask("His research interests?").reply, researchInterests);
+  assert.match(ask("His research interests?").reply, /pass/);
+  assert.match(ask("Who is his favorite physicist?").reply, /electron/);
+  assert.equal(ask("Research interests").reply, researchInterests);
+});
+
 test("the static guide answers five questions, declines the sixth, and resets on either hidden conversation", () => {
-  const ask = createGuide("test-id");
+  const ask = createGuide("test-id", researchInterests);
   function checkLimit() {
     assert.match(ask("What's your name?").reply, /Rannie/);
     assert.match(ask("Tell me sth").reply, /quantum information theory over winter break/);

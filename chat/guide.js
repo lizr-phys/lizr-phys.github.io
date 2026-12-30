@@ -1,4 +1,4 @@
-import { localReply, newChat, rememberReply } from "./conversation.js?v=20261230-five";
+import { localReply, newChat, rememberReply } from "./conversation.js?v=20261230-interests";
 
 // GitHub Pages has no application server. Only use public homepage facts here.
 const topics = [
@@ -19,14 +19,16 @@ const topics = [
   [/\b(nickname|anoddy)\b|昵称/i, "Zhuoran also goes by Anoddy."],
   [/\b(blog|posts?|essays?)\b|博客/i,
     "His blog includes essays, physics notes and a reflection on 2026. You’ll find it under Blog."],
-  [/\b(research|plans?|quantum|winter|interests?|projects?|working on)\b|寒假|研究|量子/i,
-    "He’s interested in mathematical physics and quantum computing. He plans to work on quantum information theory over winter break."],
+  [/\b(plans?|winter|working on|next semester)\b|寒假|计划/i,
+    "He plans to work on quantum information theory over winter break."],
+  [/\bprojects?\b|项目/i,
+    "His projects include physics-informed neural networks for relativistic wave packets and a study of the dragon washbasin."],
   [/\b(zhuoran|who is he|tell me|studies|study|major|education|university|school|physics)\b|卓然|他是谁|大学|专业/i,
     "Zhuoran Li studies physics at Qingdao University. He plans to work on quantum information theory over winter break."]
 ];
 
-export function createGuide(wechat) {
-  const chat = newChat({ ordinaryLimit: 5 });
+export function createGuide(wechat, researchInterests) {
+  const chat = newChat({ ordinaryLimit: 5, researchInterests });
   return question => {
     const local = localReply(chat, question, wechat);
     if (local) return local;
