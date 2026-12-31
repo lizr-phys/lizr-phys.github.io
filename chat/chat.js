@@ -120,7 +120,7 @@
     try {
       if (!localServer) {
         if (!guide) {
-          const { createGuide } = await import("./guide.js?v=20261230-interests");
+          const { createGuide } = await import("./guide.js?v=20261231-guide");
           if (request.signal.aborted) return;
           const address = document.querySelector('.profile-links a[href$="@163.com"]');
           const interests = document.getElementById("research-interests").textContent.trim();

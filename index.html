@@ -13,11 +13,11 @@
       document.documentElement.dataset.theme = theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     }
   </script>
-  <link rel="stylesheet" href="style.css?v=20261230-nav">
-  <link rel="stylesheet" href="chat/chat.css?v=20261230-clean" media="screen">
+  <link rel="stylesheet" href="style.css?v=20261231-about">
+  <link rel="stylesheet" href="chat/chat.css?v=20261231-guide" media="screen">
   <script src="theme.js?v=20261119-theme-session" defer></script>
   <script src="navigation.js?v=20261213-motion" defer></script>
-  <script src="chat/chat.js?v=20261230-clean" defer></script>
+  <script src="chat/chat.js?v=20261231-guide" defer></script>
   <link rel="prefetch" href="blog/" as="document">
   <link rel="prefetch" href="blog/blog.css?v=20261213-duration" as="style">
 </head>
@@ -36,7 +36,16 @@
         <a href="#contributions"><span class="nav-label">Open Source</span></a>
         <a href="#more"><span class="nav-label">More</span></a>
       </div>
-      <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden></button>
+      <div class="home-tools">
+        <button id="chat-launch" hidden type="button" aria-label="Chat with Rannie" aria-haspopup="dialog" aria-controls="chat">
+          <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 3.8a11.7 11.7 0 1 1-5.3 22.1l-6.5 1.9 1.9-6.4a11.7 11.7 0 0 1-1.4-3.6"/>
+            <path d="m4.4 14.1.3-1.8m1.5-3.2 1.2-1.5m2.9-2.3 1.8-.8"/>
+            <path d="M10 12c2.5-1 0 6.3 5.8 6.3 3.9 0 4.8-3.1 5.3-6.3m-3.8-3.1-2.5 13.2"/>
+          </svg>
+        </button>
+        <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden></button>
+      </div>
     </nav>
   </header>
 
@@ -88,7 +97,7 @@
           </div>
           <div>
             <dt>CV</dt>
-            <dd><a href="assets/Zhuoran_Li.pdf">Download CV</a></dd>
+            <dd><a href="assets/Zhuoran_Li.pdf?v=20261231">Download CV</a></dd>
           </div>
         </dl>
       </div>
@@ -97,6 +106,9 @@
     <div class="content-column">
       <section id="about" aria-labelledby="about-heading">
         <h2 id="about-heading">About Me</h2>
+        <p class="lead">
+          I&rsquo;m a physics undergraduate at Qingdao University with a particular interest in mathematical physics and quantum information theory.
+        </p>
         <p class="lead">
           What draws me to physics is the quiet order beneath its equations: the way mathematical structures can gather disparate phenomena into a coherent picture. My path began with programming and robotics, but Mathematical Methods in Physics and the compact elegance of Dirac notation gradually led me toward mathematical physics and quantum computation. I remain curious about emerging directions in engineering and technology, as well as the ways philosophy and education shape how we ask questions and learn.
         </p>
@@ -320,13 +332,6 @@
     </div>
   </main>
 
-  <button id="chat-launch" hidden type="button" aria-label="Chat with Rannie" aria-haspopup="dialog" aria-controls="chat">
-    <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M16 3.8a11.7 11.7 0 1 1-5.3 22.1l-6.5 1.9 1.9-6.4a11.7 11.7 0 0 1-1.4-3.6"/>
-      <path d="m4.4 14.1.3-1.8m1.5-3.2 1.2-1.5m2.9-2.3 1.8-.8"/>
-      <path d="M10 12c2.5-1 0 6.3 5.8 6.3 3.9 0 4.8-3.1 5.3-6.3m-3.8-3.1-2.5 13.2"/>
-    </svg>
-  </button>
   <dialog id="chat" aria-labelledby="chat-title">
     <header>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

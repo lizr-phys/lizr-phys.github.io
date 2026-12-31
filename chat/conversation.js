@@ -17,13 +17,52 @@ function normalize(input) {
     .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
 
-function asksAboutResearchInterests(text) {
-  if (/\b(?:research|academic|scientific) (?:interests?|areas?|fields?|directions?|focus|topics?)\b|研究兴趣|科研兴趣|研究方向|研究领域|学术兴趣/.test(text)) return true;
-  if (/\b(hobbies|hobby|outside|spare time|free time)\b|业余|爱好/.test(text)) return false;
-  if (/\b(interested in|interests?|fields? of study|areas? of expertise|speciali[sz]es?|speciali[sz]ation)\b|感兴趣|学术方向/.test(text)) return true;
-  if (/\b(winter|plans?|papers?|publications?|projects?|internships?|llm|gpu|pim|pinns?|physlib|washbasin)\b|寒假|计划|实习|论文|项目/.test(text)) return false;
-  if (/^(?:(?:what about|how about|does (?:he|zhuoran) study) )?(?:theoretical physics|quantum (?:computing|machine learning|information(?: theory)?)|量子计算|理论物理|量子机器学习|量子信息理论)$/.test(text)) return true;
-  return /\b(research|researching|researches|(?:his|your|zhuorans|which|what) fields?|focus(?:es)? on|(?:branch|branches|areas?) of physics)\b|研究|科研|学术领域/.test(text);
+// The preview and the static guide use the same public facts. A named project
+// is more specific than "paper", and a submission isn't a publication.
+function academicReply(text, interests) {
+  if (/\b(?:research|academic|scientific) (?:interests?|areas?|fields?|directions?|focus|topics?)\b|研究兴趣|科研兴趣|研究方向|研究领域|学术兴趣/.test(text)) return interests;
+  if (/\b(hobbies|hobby|outside|spare time|free time)\b|业余|爱好/.test(text)) return;
+  if (/\b(interested in|interests?|fields? of study|areas? of expertise|speciali[sz]es?|speciali[sz]ation)\b|感兴趣|学术方向/.test(text)) return interests;
+
+  if (/\b(write|draft|review|summarize|edit|translate) (?:an?|my|this|the following) (?:research )?paper\b|帮我写|翻译这篇/.test(text)) return;
+  const papers = /\b(papers?|publications?|manuscripts?|published|journals?)\b|论文|投稿|发表|期刊/.test(text);
+  const internship = /\b(interns?|interned|interning|internships?)\b|实习/.test(text);
+  const uestc = /\b(uestc|shenzhen institute|gang liu)\b|电子科大|电子科技大学/.test(text);
+  const basin = /\b(wash ?basin|dragon|spouting bowl|physics experiment)\b|龙洗|鱼洗|物理实验/.test(text);
+  const decoding = /\b(llm ?ptp|gpu pim|ieee transactions on computers|tc|ccf a|first student author)\b|推理加速|学生第一作者/.test(text)
+    || (papers && (uestc || /\b(llm|gpu|pim|decoding)\b|大模型/.test(text)));
+  if (basin && !decoding) {
+    return "Physics Experiment, a Chinese-language journal, accepted Zhuoran’s paper on how standing waves produce four jets of water in a traditional dragon washbasin.";
+  }
+  if ((uestc || (internship && decoding)) && !papers) {
+    return "He worked on GPU–PIM acceleration for language model decoding with Professor Gang Liu at UESTC’s Shenzhen Institute for Advanced Study.";
+  }
+  if (decoding && !basin) {
+    if (!papers && /\b(how|explain|does it work|about|method)\b|原理|怎么|如何/.test(text)) {
+      return "LLM-PTP lets a GPU or a processing-in-memory device compute attention scores as traffic between them changes.";
+    }
+    return "Zhuoran is the first student author of LLM-PTP. The GPU–PIM decoding paper has been submitted to IEEE Transactions on Computers.";
+  }
+  if (/\b(pinns?|wave packets?)\b|物理信息神经网络|波包/.test(text)) {
+    return "He uses physics-informed neural networks to study how relativistic wave packets evolve over time.";
+  }
+  if (/\b(central south university|csu|zhian jia)\b|中南|贾治安/.test(text)
+      || (internship && /\b(next|upcoming|planned|winter|2027)\b|下一|预计|寒假/.test(text))) {
+    return "From January to April 2027, he expects to study quantum information theory at Central South University with Associate Professor Zhian Jia.";
+  }
+  if (/\b(tal|think academy)\b|好未来|学而思/.test(text)) {
+    return "He developed math competition materials for Think Academy at TAL Education Group from June to August 2026.";
+  }
+  if (internship) {
+    return "He worked on math curricula at TAL’s Think Academy and GPU–PIM decoding at UESTC. He expects to intern at Central South University in January–April 2027.";
+  }
+  if (papers || (basin && decoding)) {
+    return "Physics Experiment accepted his dragon washbasin paper. His LLM-PTP paper has been submitted to IEEE Transactions on Computers.";
+  }
+
+  if (/\b(winter|plans?|projects?|llm|gpu|pim|physlib)\b|寒假|计划|项目/.test(text)) return;
+  if (/^(?:(?:what about|how about|does (?:he|zhuoran) study) )?(?:theoretical physics|quantum (?:computing|machine learning|information(?: theory)?)|量子计算|理论物理|量子机器学习|量子信息理论)$/.test(text)) return interests;
+  if (/\b(research|researching|researches|(?:his|your|zhuorans|which|what) fields?|focus(?:es)? on|(?:branch|branches|areas?) of physics)\b|研究|科研|学术领域/.test(text)) return interests;
 }
 
 function aboutPhysicist(text) {
@@ -112,19 +151,17 @@ function hiddenReply(chat, text, wechat) {
 
 export function localReply(chat, input, wechat) {
   const text = normalize(input);
-  const quoteInterests = chat.researchInterests && asksAboutResearchInterests(text)
-    && !aboutContact(text) && !aboutPhysicist(text);
-  if (!quoteInterests) {
+  const reply = !aboutContact(text) && !aboutPhysicist(text) && academicReply(text, chat.researchInterests);
+  if (!reply) {
     const hidden = hiddenReply(chat, text, wechat);
     if (hidden) return hidden;
   }
   chat.step = "";
   if (chat.history.length / 2 >= chat.ordinaryLimit) return { reply: refused };
-  if (!quoteInterests) return null;
+  if (!reply) return null;
 
-  // A verbatim answer is an ordinary turn. It neither unlocks nor resets the chat.
-  rememberReply(chat, input, chat.researchInterests);
-  return { reply: chat.researchInterests };
+  rememberReply(chat, input, reply);
+  return { reply };
 }
 
 export function rememberReply(chat, question, answer) {

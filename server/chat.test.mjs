@@ -39,6 +39,37 @@ test("interests are ordinary replies, separate from plans, projects, and hobbies
   assert.equal(ask("Research interests").reply, researchInterests);
 });
 
+test("project names take precedence over generic paper and research questions", () => {
+  const cases = [
+    ["What is the dragon washbasin paper about?", /accepted.*standing waves.*four jets/, /LLM|submitted/],
+    ["Hi Rannie, 龙洗论文讲了什么？", /Physics Experiment.*washbasin/, /LLM/],
+    ["Has his LLM-PTP paper been accepted?", /first student author.*submitted.*IEEE Transactions on Computers/, /accepted/],
+    ["他的 TC 论文呢？", /LLM-PTP.*submitted/, /washbasin/],
+    ["What papers has Zhuoran published?", /accepted.*washbasin.*LLM-PTP.*submitted/, /published/],
+    ["Compare the dragon washbasin and LLM-PTP", /accepted.*washbasin.*LLM-PTP.*submitted/, /published/],
+    ["His PINN research project?", /wave packets/, /LLM/]
+  ];
+  for (const [query, expected, excluded] of cases) {
+    const answer = createGuide("test-id", researchInterests)(query).reply;
+    assert.match(answer, expected);
+    assert.doesNotMatch(answer, excluded);
+    assert.equal(conversation()(query).reply, answer);
+  }
+  assert.equal(conversation()("Can you review my paper?").reply, "normal");
+});
+
+test("internships distinguish past work from the expected placement and count as ordinary turns", () => {
+  for (const ask of [createGuide("test-id", researchInterests), conversation()]) {
+    assert.match(ask("What internships has Zhuoran done?").reply, /TAL.*UESTC.*expects.*Central South University.*2027/);
+    assert.match(ask("他在中南大学的实习研究什么？").reply, /expects.*quantum information theory.*Zhian Jia/);
+  }
+  const ask = conversation();
+  assert.match(ask("What did he do during his GPU–PIM internship?").reply, /Gang Liu.*UESTC/);
+  assert.match(ask("TAL internship?").reply, /Think Academy.*2026/);
+  assert.match(ask("His papers?").reply, /pass/);
+  assert.equal(ask("How can I contact him about his paper?").action, "email");
+});
+
 test("the static guide answers five questions, declines the sixth, and resets on either hidden conversation", () => {
   const ask = createGuide("test-id", researchInterests);
   function checkLimit() {

@@ -21,6 +21,8 @@
 
 #chat-launch[hidden] { display: none; }
 
+.home-tools { display: contents; }
+
 #chat-launch {
   position: fixed;
   z-index: 9;
@@ -31,6 +33,7 @@
   box-shadow: var(--chat-shadow);
   background: var(--text);
   color: var(--page-bg);
+  transition: opacity 160ms ease, transform 140ms;
 }
 
 #chat-launch:focus-visible,
@@ -211,8 +214,35 @@ html:has(#chat[open]) { overflow: hidden; }
 #chat #chat-send:disabled { opacity: .26; cursor: default; }
 #chat-send:not(.stop) rect, #chat-send.stop path { display: none; }
 
+/* Without a full gutter, keep the same control beside the theme switch. */
+@media (max-width: 1220px) {
+  .home-tools { display: flex; flex: none; }
+  :root[data-theme] #chat-launch[hidden] { display: grid; visibility: hidden; }
+  #chat-launch {
+    position: relative;
+    inset: auto;
+    width: 44px;
+    height: 44px;
+    color: inherit;
+    background: none;
+    box-shadow: none;
+  }
+  #chat-launch svg { width: 23px; height: 23px; }
+  #chat-launch::before { display: none; }
+  .home-nav:has(a[aria-current]:not([href="#about"])) #chat-launch:not(:hover, :focus-visible) {
+    opacity: 0.65;
+  }
+}
+
+@media (min-width: 581px) and (max-width: 640px) {
+  .home-nav .nav-links { gap: 12px; }
+}
+
+@media (max-width: 374px) {
+  .home-tools .theme-toggle, #chat-launch { width: 36px; }
+}
+
 @media (max-width: 600px) {
-  #chat-launch { width: 46px; height: 46px; }
   #chat[open] {
     width: calc(100% - 20px);
     padding: 10px 12px 12px;

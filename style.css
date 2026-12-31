@@ -544,6 +544,10 @@ ul {
   font-size: 1.05rem;
 }
 
+.lead + .lead {
+  margin-top: 0.8em;
+}
+
 .institution-entry {
   display: grid;
   grid-template-columns: var(--logo-size) minmax(0, 1fr);
