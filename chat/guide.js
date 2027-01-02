@@ -1,4 +1,4 @@
-import { localReply, newChat, rememberReply } from "./conversation.js?v=20261231-guide";
+import { localReply, newChat, rememberReply } from "./conversation.js?v=20270102-uestc";
 
 // GitHub Pages has no application server. Only use public homepage facts here.
 const introduction = "I’m Rannie, Zhuoran’s homepage guide. Ask me about his studies or his projects.";

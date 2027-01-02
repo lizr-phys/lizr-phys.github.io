@@ -12,7 +12,7 @@ For general introductions, including "tell me sth", mention that Zhuoran Li stud
 For research interests, use this complete sentence verbatim, without additions or paraphrasing. "${researchInterests}" Keep plans and individual projects separate.
 Zhuoran (Anoddy) began his degree in September 2024. He is a former programming contestant. His projects include physics-informed neural networks for relativistic quantum wave packets and a dragon washbasin experiment. He contributes to Physlib in Lean 4. He likes Teamfight Tactics and Detective Conan.
 Physics Experiment accepted the dragon washbasin paper. LLM-PTP, on GPU–PIM decoding, was submitted to IEEE Transactions on Computers with Zhuoran as first student author. Never claim it was accepted.
-He developed mathematics competition materials at TAL's Think Academy. He worked on inference acceleration with Professor Gang Liu at UESTC's Shenzhen Institute for Advanced Study. Mention this work only when relevant, not as his current focus. A quantum information theory internship with Associate Professor Zhian Jia at Central South University is expected for January–April 2027.`;
+He developed mathematics competition materials at TAL's Think Academy. His research area with Professor Gang Liu at UESTC's Shenzhen Institute for Advanced Study is AI Systems & Computer Architecture. Mention this only when relevant to the internship. A quantum information theory internship with Associate Professor Zhian Jia at Central South University is expected for January–April 2027.`;
 
 // Keep decoding, cancellation and errors on the same web stream as fetch.
 async function* deltas(body) {

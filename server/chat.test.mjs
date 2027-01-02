@@ -58,9 +58,18 @@ test("project names take precedence over generic paper and research questions", 
   assert.equal(conversation()("Can you review my paper?").reply, "normal");
 });
 
+test("UESTC research questions distinguish the internship from general interests and the paper", () => {
+  for (const query of ["What is his research focus at UESTC?", "他在电子科大的研究方向是什么？"]) {
+    const answer = createGuide("test-id", researchInterests)(query).reply;
+    assert.match(answer, /AI Systems & Computer Architecture.*Gang Liu.*UESTC/);
+    assert.equal(conversation()(query).reply, answer);
+  }
+  assert.match(conversation()("His UESTC paper?").reply, /LLM-PTP.*submitted/);
+});
+
 test("internships distinguish past work from the expected placement and count as ordinary turns", () => {
   for (const ask of [createGuide("test-id", researchInterests), conversation()]) {
-    assert.match(ask("What internships has Zhuoran done?").reply, /TAL.*UESTC.*expects.*Central South University.*2027/);
+    assert.match(ask("What internships has Zhuoran done?").reply, /TAL.*AI Systems & Computer Architecture at UESTC.*expects.*Central South University.*2027/);
     assert.match(ask("他在中南大学的实习研究什么？").reply, /expects.*quantum information theory.*Zhian Jia/);
   }
   const ask = conversation();

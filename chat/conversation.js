@@ -20,14 +20,14 @@ function normalize(input) {
 // The preview and the static guide use the same public facts. A named project
 // is more specific than "paper", and a submission isn't a publication.
 function academicReply(text, interests) {
-  if (/\b(?:research|academic|scientific) (?:interests?|areas?|fields?|directions?|focus|topics?)\b|研究兴趣|科研兴趣|研究方向|研究领域|学术兴趣/.test(text)) return interests;
+  const uestc = /\b(uestc|university of electronic science and technology of china|shenzhen institute|gang liu)\b|电子科大|电子科技大学/.test(text);
+  if (!uestc && /\b(?:research|academic|scientific) (?:interests?|areas?|fields?|directions?|focus|topics?)\b|研究兴趣|科研兴趣|研究方向|研究领域|学术兴趣/.test(text)) return interests;
   if (/\b(hobbies|hobby|outside|spare time|free time)\b|业余|爱好/.test(text)) return;
-  if (/\b(interested in|interests?|fields? of study|areas? of expertise|speciali[sz]es?|speciali[sz]ation)\b|感兴趣|学术方向/.test(text)) return interests;
+  if (!uestc && /\b(interested in|interests?|fields? of study|areas? of expertise|speciali[sz]es?|speciali[sz]ation)\b|感兴趣|学术方向/.test(text)) return interests;
 
   if (/\b(write|draft|review|summarize|edit|translate) (?:an?|my|this|the following) (?:research )?paper\b|帮我写|翻译这篇/.test(text)) return;
   const papers = /\b(papers?|publications?|manuscripts?|published|journals?)\b|论文|投稿|发表|期刊/.test(text);
   const internship = /\b(interns?|interned|interning|internships?)\b|实习/.test(text);
-  const uestc = /\b(uestc|shenzhen institute|gang liu)\b|电子科大|电子科技大学/.test(text);
   const basin = /\b(wash ?basin|dragon|spouting bowl|physics experiment)\b|龙洗|鱼洗|物理实验/.test(text);
   const decoding = /\b(llm ?ptp|gpu pim|ieee transactions on computers|tc|ccf a|first student author)\b|推理加速|学生第一作者/.test(text)
     || (papers && (uestc || /\b(llm|gpu|pim|decoding)\b|大模型/.test(text)));
@@ -35,7 +35,7 @@ function academicReply(text, interests) {
     return "Physics Experiment, a Chinese-language journal, accepted Zhuoran’s paper on how standing waves produce four jets of water in a traditional dragon washbasin.";
   }
   if ((uestc || (internship && decoding)) && !papers) {
-    return "He worked on GPU–PIM acceleration for language model decoding with Professor Gang Liu at UESTC’s Shenzhen Institute for Advanced Study.";
+    return "He studies AI Systems & Computer Architecture with Professor Gang Liu at UESTC’s Shenzhen Institute for Advanced Study.";
   }
   if (decoding && !basin) {
     if (!papers && /\b(how|explain|does it work|about|method)\b|原理|怎么|如何/.test(text)) {
@@ -54,7 +54,7 @@ function academicReply(text, interests) {
     return "He developed math competition materials for Think Academy at TAL Education Group from June to August 2026.";
   }
   if (internship) {
-    return "He worked on math curricula at TAL’s Think Academy and GPU–PIM decoding at UESTC. He expects to intern at Central South University in January–April 2027.";
+    return "He worked on math curricula at TAL’s Think Academy and now studies AI Systems & Computer Architecture at UESTC. He expects to intern at Central South University in January–April 2027.";
   }
   if (papers || (basin && decoding)) {
     return "Physics Experiment accepted his dragon washbasin paper. His LLM-PTP paper has been submitted to IEEE Transactions on Computers.";
